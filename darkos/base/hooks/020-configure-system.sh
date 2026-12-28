@@ -10,12 +10,7 @@ cat >/etc/hosts <<EOF
 ::1         localhost ip6-localhost ip6-loopback
 EOF
 
-# Configure bilingual locales (English + Bengali)
-sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
-sed -i 's/^# *bn_BD.UTF-8 UTF-8/bn_BD.UTF-8 UTF-8/' /etc/locale.gen
-echo 'en_US.UTF-8 UTF-8' >>/etc/locale.gen
-echo 'bn_BD.UTF-8 UTF-8' >>/etc/locale.gen
-sort -u -o /etc/locale.gen /etc/locale.gen
+# Configure timezone (locale generation runs in hook 030 after locales package is installed)
 ln -sf /usr/share/zoneinfo/Asia/Dhaka /etc/localtime
 echo "Asia/Dhaka" >/etc/timezone
 

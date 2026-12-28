@@ -34,7 +34,12 @@ fi
 
 apt-get install -y --no-install-recommends "${VERIFIED[@]}"
 
-# Generate locales now that locales package is installed
+# Generate bilingual locales (English + Bengali) now that locales package is installed
+touch /etc/locale.gen
+sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
+sed -i 's/^# *bn_BD.UTF-8 UTF-8/bn_BD.UTF-8 UTF-8/' /etc/locale.gen
+grep -qxF 'en_US.UTF-8 UTF-8' /etc/locale.gen || echo 'en_US.UTF-8 UTF-8' >>/etc/locale.gen
+grep -qxF 'bn_BD.UTF-8 UTF-8' /etc/locale.gen || echo 'bn_BD.UTF-8 UTF-8' >>/etc/locale.gen
 locale-gen
 
 # Create default live user (no hardcoded production password; Live login only)
