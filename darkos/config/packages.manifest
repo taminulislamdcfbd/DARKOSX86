@@ -1,0 +1,196 @@
+# DARKOS X86 Verified 32-Bit (i386/i686) Package Manifest
+# Base: Debian 12 Bookworm (i386)
+# Policy: Every package listed below ships native i386 binaries in Bookworm.
+# Zero 64-bit-only packages (no google-chrome, no discord, no docker-ce-cli amd64).
+# Lines beginning with '#' and blank lines are ignored by 030-install-packages.sh.
+
+# --- Core Base & Init ---
+systemd
+systemd-sysv
+dbus
+dbus-x11
+sudo
+udev
+kmod
+initramfs-tools
+live-boot
+live-config
+live-config-systemd
+zram-tools
+earlyoom
+locales
+tzdata
+keyboard-configuration
+console-setup
+
+# --- Bootloader & Storage / Filesystems ---
+grub-pc
+grub-pc-bin
+grub2-common
+os-prober
+parted
+dosfstools
+e2fsprogs
+ntfs-3g
+btrfs-progs
+squashfs-tools
+rsync
+lsof
+lsscsi
+hdparm
+smartmontools
+udisks2
+gvfs
+gvfs-backends
+
+# --- Hardware Drivers & Firmware (HP Compaq nx7300 + Legacy x86) ---
+firmware-linux-free
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+acpi
+acpid
+acpi-support
+lm-sensors
+powertop
+pciutils
+usbutils
+rfkill
+wpasupplicant
+wireless-tools
+iw
+bluez
+
+# --- X11 Display Server & Lightweight Desktop (XFCE4 + Black/Gold/Red Theme) ---
+xserver-xorg-core
+xserver-xorg-video-intel
+xserver-xorg-video-vesa
+xserver-xorg-video-fbdev
+xserver-xorg-input-libinput
+xserver-xorg-input-synaptics
+x11-xserver-utils
+x11-utils
+xinit
+mesa-utils
+lightdm
+lightdm-gtk-greeter
+xfce4
+xfce4-goodies
+xfce4-terminal
+xfce4-whiskermenu-plugin
+xfce4-power-manager
+xfce4-pulseaudio-plugin
+xfce4-notifyd
+xfce4-screenshooter
+xfce4-taskmanager
+thunar
+thunar-archive-plugin
+thunar-volman
+file-roller
+p7zip-full
+unzip
+zip
+tar
+bzip2
+xz-utils
+policykit-1
+polkitd
+network-manager
+network-manager-gnome
+pulseaudio
+pavucontrol
+alsa-utils
+plymouth
+plymouth-themes
+fonts-noto-core
+fonts-noto-ui-core
+fonts-beng
+fonts-beng-extra
+fonts-dejavu
+fonts-liberation
+fonts-ibm-plex
+xdg-user-dirs
+xdg-utils
+
+# --- Python 3 / GTK3 Runtime (Installer, Store, Security Center, Settings, Monitor, Updater) ---
+python3
+python3-gi
+python3-gi-cairo
+gir1.2-gtk-3.0
+gir1.2-vte-2.91
+gir1.2-gdkpixbuf-2.0
+gir1.2-notify-0.7
+python3-apt
+python3-psutil
+python3-yaml
+dialog
+zenity
+
+# --- Internet Browser (32-bit Native HTTPS) ---
+# Firefox ESR maintains official Debian i386 builds.
+# NetSurf provides an ultra-low-RAM (~30 MB) secondary HTTPS browser.
+firefox-esr
+netsurf-gtk
+curl
+wget
+ca-certificates
+
+# --- Core Utilities & Editor ---
+bash
+bash-completion
+coreutils
+findutils
+grep
+gawk
+sed
+nano
+vim-tiny
+htop
+tree
+git
+less
+man-db
+file
+unzip
+bc
+
+# --- DARKOS Security Center (Legitimate, Authorized, 32-Bit Compatible Tools Only) ---
+# Category 1-4: Network Diagnostics, Monitoring, DNS & IP Info
+iproute2
+iputils-ping
+traceroute
+mtr-tiny
+nmap
+tcpdump
+netcat-openbsd
+dnsutils
+whois
+ethtool
+# Category 5-8: System Auditing, File Integrity, Log Analysis & Password Audit
+lynis
+aide
+chkrootkit
+rkhunter
+cracklib-runtime
+pwgen
+# Category 9-12: Firewall, Wi-Fi Diagnostics, Privacy & Vulnerability Assessment
+ufw
+gufw
+iptables
+fail2ban
+tor
+proxychains4
+# Note: wireshark-qt is optional due to RAM on 3 GB systems; tshark provides lightweight packet inspection.
+tshark
+
+# --- Optional: Not Installed in Base ISO (Installable via DARKOS STORE) ---
+# wine32
+# winetricks
+# flatpak
+# libreoffice-writer
+# libreoffice-calc
+# gimp
+# vlc
+# firmware-b43-installer
+# wireshark

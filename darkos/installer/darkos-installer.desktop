@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install DARKOS X86
+Name[bn]=DARKOS X86 ইনস্টল করুন
+Comment=Install DARKOS X86 32-bit Linux to HDD/SSD
+Exec=pkexec /usr/local/bin/darkos-installer
+Icon=system-software-install
+Terminal=false
+Categories=System;Settings;

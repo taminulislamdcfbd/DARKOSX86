@@ -1,0 +1,98 @@
+/* DARKOS Obsidian GTK3 Theme — Black, Antique Gold & Crimson Red */
+@define-color darkos_bg #0a0a0d;
+@define-color darkos_surface #131318;
+@define-color darkos_border #2a2a33;
+@define-color darkos_fg #f2f0eb;
+@define-color darkos_muted #a8a29e;
+@define-color darkos_gold #d4a43a;
+@define-color darkos_red #c43030;
+
+window, .background {
+    background-color: @darkos_bg;
+    color: @darkos_fg;
+}
+
+headerbar, .titlebar {
+    background-color: @darkos_surface;
+    color: @darkos_fg;
+    border-bottom: 1px solid @darkos_border;
+    box-shadow: none;
+}
+
+.xfce4-panel {
+    background-color: rgba(10, 10, 13, 0.96);
+    color: @darkos_fg;
+    border-top: 1px solid @darkos_border;
+}
+
+.xfce4-panel button:hover {
+    background-color: #1f1f26;
+    color: @darkos_gold;
+}
+
+.xfce4-panel button:checked,
+.xfce4-panel button:active {
+    background-color: #241918;
+    color: @darkos_gold;
+    border-bottom: 2px solid @darkos_red;
+}
+
+button {
+    background-color: @darkos_surface;
+    color: @darkos_fg;
+    border: 1px solid @darkos_border;
+    border-radius: 4px;
+    padding: 4px 10px;
+}
+
+button:hover {
+    border-color: @darkos_gold;
+    color: @darkos_gold;
+}
+
+button.suggested-action, button.destructive-action {
+    background-color: @darkos_red;
+    color: #ffffff;
+    border-color: @darkos_gold;
+}
+
+entry, textview, treeview {
+    background-color: @darkos_surface;
+    color: @darkos_fg;
+    border: 1px solid @darkos_border;
+}
+
+treeview:selected, row:selected {
+    background-color: #2f2311;
+    color: @darkos_gold;
+}
+
+menu {
+    background-color: @darkos_surface;
+    color: @darkos_fg;
+    border: 1px solid @darkos_border;
+}
+
+menuitem:hover {
+    background-color: @darkos_red;
+    color: #ffffff;
+}
+
+progressbar trough {
+    background-color: @darkos_surface;
+    border: 1px solid @darkos_border;
+}
+
+progressbar progress {
+    background-color: @darkos_gold;
+}
+
+scrollbar slider {
+    background-color: #3a3a44;
+    border-radius: 4px;
+    min-width: 6px;
+}
+
+scrollbar slider:hover {
+    background-color: @darkos_gold;
+}

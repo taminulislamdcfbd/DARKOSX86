@@ -1,0 +1,12 @@
+node_modules/
+/build/
+!/darkos/build/
+darkos/work/
+darkos/out/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+

@@ -1,0 +1,13 @@
+# DARKOS X86 Firmware Package Manifest (Debian 12 Bookworm i386)
+# All packages are Architecture: all or Architecture: i386 in official Debian repos.
+
+# Preinstalled in Base ISO:
+firmware-linux-free       # Free kernel firmware blobs
+firmware-misc-nonfree     # Intel microcode/graphics/misc non-free firmware
+firmware-iwlwifi          # Intel PRO/Wireless 3945ABG / 4965 / Wi-Fi Link firmware
+firmware-realtek          # Realtek Ethernet/Wi-Fi adapters (generic laptop compat)
+firmware-atheros          # Atheros Wi-Fi adapters (generic laptop compat)
+
+# Optional (Install via DARKOS STORE when online):
+# firmware-b43-installer  # Downloads legally redistributed Broadcom BCM4311 firmware
+# intel-microcode         # Intel CPU microcode updates (non-free-firmware)

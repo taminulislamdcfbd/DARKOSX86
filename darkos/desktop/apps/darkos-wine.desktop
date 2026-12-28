@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DARKOS Wine 32-bit Launcher
+Comment=Launch compatible 32-bit Windows (.exe) applications via optional Wine
+Exec=/usr/local/bin/darkos-wine-helper %f
+Icon=application-x-executable
+Terminal=false
+MimeType=application/x-ms-dos-executable;application/x-msdownload;
+Categories=System;Utility;

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=DARKOS Obsidian
+Description=Lightweight Black, Gold & Red boot splash for DARKOS X86 (no heavy 3D)
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/darkos
+ScriptFile=/usr/share/plymouth/themes/darkos/darkos.script

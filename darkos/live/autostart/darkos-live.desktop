@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DARKOS Live Installer Trigger
+Comment=Launches graphical installer automatically when booted with darkos.mode=install
+Exec=/bin/sh -c 'grep -q "darkos.mode=install" /proc/cmdline && exec pkexec /usr/local/bin/darkos-installer'
+Terminal=false
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

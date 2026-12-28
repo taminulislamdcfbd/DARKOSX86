@@ -1,0 +1,6 @@
+{
+  "name": "DARKOS X86 Source Repository",
+  "description": "Complete 32-bit (i386/i686) Linux distribution source code, build scripts, installer, desktop configs, drivers, and ISO pipeline optimized for HP Compaq nx7300 and 3 GB RAM by DarkNet Cyber Force BD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,12 @@
+PRETTY_NAME="DARKOS X86 1.0 (Obsidian) i386"
+NAME="DARKOS"
+VERSION_ID="1.0"
+VERSION="1.0 (Obsidian)"
+VERSION_CODENAME=obsidian
+ID=darkos
+ID_LIKE=debian
+HOME_URL="https://darkos.local"
+SUPPORT_URL="https://darkos.local/support"
+BUG_REPORT_URL="https://darkos.local/bugs"
+DARKOS_ARCH="i386"
+DARKOS_DEVELOPER="DarkNet Cyber Force BD"

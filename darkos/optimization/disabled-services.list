@@ -1,0 +1,10 @@
+# Services disabled by default on DARKOS X86 to preserve 3 GB RAM and speed up boot.
+# Users can re-enable any service manually with: sudo systemctl enable --now <service>
+bluetooth.service
+tor.service
+fail2ban.service
+avahi-daemon.service
+ModemManager.service
+cups.service
+cups-browsed.service
+apache2.service

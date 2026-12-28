@@ -1,0 +1,12 @@
+[Unit]
+Description=DARKOS Hardware Detection & Driver Profile (HP Compaq nx7300 / Legacy x86)
+After=systemd-udev-settle.service local-fs.target
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/darkos-hwdetect.sh
+
+[Install]
+WantedBy=multi-user.target

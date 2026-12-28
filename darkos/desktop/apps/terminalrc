@@ -1,0 +1,18 @@
+[Configuration]
+ColorForeground=#F2F0EB
+ColorBackground=#0A0A0D
+ColorCursor=#D4A43A
+ColorBold=#D4A43A
+ColorPalette=#0A0A0D;#C43030;#5DA668;#D4A43A;#5A84B8;#9E6B9A;#4C9E9E;#D8D5CF;#4A4A55;#E04B4B;#76BF80;#E8BE5A;#7BA4D8;#BA88B6;#6BC0C0;#FFFFFF
+FontName=IBM Plex Mono 10
+ScrollingLines=5000
+MiscAlwaysShowTabs=TRUE
+MiscBell=FALSE
+MiscBordersDefault=TRUE
+MiscCursorShape=TERMINAL_CURSOR_SHAPE_BLOCK
+MiscDefaultGeometry=100x28
+MiscHighlightUrls=TRUE
+MiscMenubarDefault=TRUE
+MiscTabCloseButtons=TRUE
+MiscTabCloseMiddleClick=TRUE
+BackgroundMode=TERMINAL_BACKGROUND_SOLID
