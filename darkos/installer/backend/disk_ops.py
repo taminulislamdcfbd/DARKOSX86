@@ -194,13 +194,21 @@ def install_darkos(
             if os.path.exists(live_sudo):
                 os.remove(live_sudo)
 
-            # Create user account with supplied password
-            _run([
+            # Create user account with supplied password (include only groups that exist)
+            candidate_groups = ["sudo", "audio", "video", "netdev", "plugdev", "cdrom", "dip"]
+            valid_groups = []
+            for grp in candidate_groups:
+                res = _run(["chroot", mount_root, "getent", "group", grp], check=False)
+                if res.returncode == 0:
+                    valid_groups.append(grp)
+            useradd_cmd = [
                 "chroot", mount_root, "useradd", "-m", "-s", "/bin/bash",
                 "-c", fullname or username,
-                "-G", "sudo,audio,video,netdev,plugdev,cdrom,dip,lpadmin",
-                username,
-            ])
+            ]
+            if valid_groups:
+                useradd_cmd.extend(["-G", ",".join(valid_groups)])
+            useradd_cmd.append(username)
+            _run(useradd_cmd)
             subprocess.run(
                 ["chroot", mount_root, "chpasswd"],
                 input=f"{username}:{password}\n",

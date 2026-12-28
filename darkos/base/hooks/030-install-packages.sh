@@ -44,8 +44,25 @@ locale-gen
 
 # Create default live user (no hardcoded production password; Live login only)
 if ! id "${LIVE_USERNAME}" >/dev/null 2>&1; then
-  useradd -m -s /bin/bash -G "${LIVE_USER_GROUPS}" "${LIVE_USERNAME}"
+  VALID_GROUPS=()
+  IFS=',' read -ra REQ_GROUPS <<< "${LIVE_USER_GROUPS}"
+  for grp in "${REQ_GROUPS[@]}"; do
+    grp="$(echo "${grp}" | xargs)"
+    [[ -z "${grp}" ]] && continue
+    if getent group "${grp}" >/dev/null 2>&1; then
+      VALID_GROUPS+=("${grp}")
+    else
+      echo "[DARKOS Hook] Skipping absent group: ${grp}"
+    fi
+  done
+  GROUP_ARG="$(IFS=','; echo "${VALID_GROUPS[*]}")"
+  if [[ -n "${GROUP_ARG}" ]]; then
+    useradd -m -s /bin/bash -G "${GROUP_ARG}" "${LIVE_USERNAME}"
+  else
+    useradd -m -s /bin/bash "${LIVE_USERNAME}"
+  fi
   echo "${LIVE_USERNAME}:darkos" | chpasswd
+  mkdir -p /etc/sudoers.d
   echo "${LIVE_USERNAME} ALL=(ALL) NOPASSWD: ALL" >/etc/sudoers.d/99-darkos-live
   chmod 0440 /etc/sudoers.d/99-darkos-live
 fi
@@ -61,3 +78,12 @@ systemctl enable earlyoom.service || true
 # Apply desktop, drivers, installer, apps, recovery & optimization
 bash /tmp/darkos-build/desktop/configure-desktop.sh
 bash /tmp/darkos-build/optimization/tune-3gb-ram.sh
+
+# Ensure initramfs exists for every installed kernel (needed by live-boot)
+if command -v update-initramfs >/dev/null 2>&1; then
+  if ls /boot/initrd.img-* >/dev/null 2>&1; then
+    update-initramfs -u -k all || true
+  else
+    update-initramfs -c -k all || true
+  fi
+fi

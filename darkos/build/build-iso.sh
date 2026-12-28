@@ -44,11 +44,11 @@ fi
 
 # Install ISOLINUX MBR & BIOS bootloader binaries into ISO staging
 cp /usr/lib/ISOLINUX/isolinux.bin "${ISO_ROOT}/isolinux/isolinux.bin"
-cp /usr/lib/syslinux/modules/bios/ldlinux.c32 "${ISO_ROOT}/isolinux/"
-cp /usr/lib/syslinux/modules/bios/vesamenu.c32 "${ISO_ROOT}/isolinux/"
-cp /usr/lib/syslinux/modules/bios/libcom32.c32 "${ISO_ROOT}/isolinux/"
-cp /usr/lib/syslinux/modules/bios/libutil.c32 "${ISO_ROOT}/isolinux/"
-cp /usr/lib/syslinux/modules/bios/poweroff.c32 "${ISO_ROOT}/isolinux/"
+for mod in ldlinux.c32 vesamenu.c32 libcom32.c32 libutil.c32 poweroff.c32; do
+  if [[ -f "/usr/lib/syslinux/modules/bios/${mod}" ]]; then
+    cp "/usr/lib/syslinux/modules/bios/${mod}" "${ISO_ROOT}/isolinux/"
+  fi
+done
 
 echo "[DARKOS ISO] Generating bootable hybrid ISO with xorriso..."
 xorriso -as mkisofs \
