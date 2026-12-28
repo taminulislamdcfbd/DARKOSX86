@@ -17,8 +17,15 @@ on:
         type: boolean
         default: false
   push:
+    branches:
+      - main
+      - master
     tags:
       - "v*"
+
+concurrency:
+  group: darkos-iso-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
