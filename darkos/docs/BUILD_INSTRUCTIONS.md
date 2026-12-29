@@ -19,20 +19,20 @@ Download `darkos-x86-source.tar.gz` from the portal, then:
 ```bash
 tar -xzf darkos-x86-source.tar.gz
 cd darkos
-chmod +x build/*.sh kernel/*.sh base/*.sh base/hooks/*.sh live/*.sh live/scripts/*.sh desktop/*.sh desktop/apps/*.sh drivers/*.sh optimization/*.sh recovery/*.sh
-./build/verify-repo.sh
-./build/check-deps.sh
+chmod +x scripts/*.sh kernel/*.sh base/*.sh base/hooks/*.sh live/*.sh live/scripts/*.sh desktop/*.sh desktop/apps/*.sh drivers/*.sh optimization/*.sh recovery/*.sh
+./scripts/verify-repo.sh
+./scripts/check-deps.sh
 ```
 
 ## 3. Build `DARKOS-X86.iso`
 
 ```bash
 # Standard build (uses Debian Bookworm linux-image-686 binary kernel)
-sudo ./build/build-iso.sh
+sudo ./scripts/build-iso.sh
 
 # Optional: compile custom Linux 6.1 LTS i686 kernel from kernel/darkos-i686.config
 # sudo apt-get install -y build-essential bison flex libssl-dev libelf-dev bc gcc-multilib libc6-dev-i386
-# sudo BUILD_CUSTOM_KERNEL=1 ./build/build-iso.sh
+# sudo BUILD_CUSTOM_KERNEL=1 ./scripts/build-iso.sh
 ```
 
 Outputs created in `out/`:
@@ -42,5 +42,5 @@ Outputs created in `out/`:
 ## 4. Test Legacy BIOS Boot in QEMU
 
 ```bash
-./build/test-qemu.sh out/DARKOS-X86.iso
+./scripts/test-qemu.sh out/DARKOS-X86.iso
 ```

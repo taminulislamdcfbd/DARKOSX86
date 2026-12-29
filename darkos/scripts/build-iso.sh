@@ -14,7 +14,7 @@ OUT_DIR="${OUT_DIR:-${ROOT_DIR}/out}"
 ISO_PATH="${OUT_DIR}/${ISO_FILENAME}"
 
 if [[ "${EUID}" -ne 0 ]]; then
-  echo "ERROR: build-iso.sh must run as root (sudo ./build/build-iso.sh)." >&2
+  echo "ERROR: build-iso.sh must run as root (sudo ./scripts/build-iso.sh)." >&2
   exit 1
 fi
 

@@ -76,15 +76,15 @@ jobs:
       - name: Set executable permissions & verify repository
         run: |
           find . -type f \( -name '*.sh' -o -name '*.py' \) -exec chmod +x {} +
-          ./build/verify-repo.sh
-          ./build/check-deps.sh
+          ./scripts/verify-repo.sh
+          ./scripts/check-deps.sh
 
       - name: Build DARKOS-X86.iso
         env:
           DARKOS_KERNEL_FLAVOR: ${{ inputs.kernel_flavor || '686' }}
           BUILD_CUSTOM_KERNEL: ${{ inputs.build_custom_kernel == true && '1' || '0' }}
         run: |
-          sudo --preserve-env=DARKOS_KERNEL_FLAVOR,BUILD_CUSTOM_KERNEL ./build/build-iso.sh
+          sudo --preserve-env=DARKOS_KERNEL_FLAVOR,BUILD_CUSTOM_KERNEL ./scripts/build-iso.sh
 
       - name: Inspect ISO & verify SHA-256 checksum
         run: |

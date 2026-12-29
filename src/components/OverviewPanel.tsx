@@ -25,8 +25,8 @@ const STAGES: { num: string; bn: string; en: string; entry: string; stateBn: str
   { num: '11', bn: 'HP Compaq nx7300 ড্রাইভার', en: 'HP Compaq nx7300 Drivers', entry: 'drivers/nx7300-hardware.conf', stateBn: 'সোর্স প্রস্তুত', stateEn: 'Source ready' },
   { num: '12', bn: 'সিস্টেম সেটিংস ও মনিটর', en: 'System Settings & Monitor', entry: 'desktop/apps/darkos-settings.py', stateBn: 'সোর্স প্রস্তুত', stateEn: 'Source ready' },
   { num: '13', bn: '৩ GB RAM অপ্টিমাইজেশন ও ZRAM', en: '3 GB RAM Optimization & ZRAM', entry: 'optimization/tune-3gb-ram.sh', stateBn: 'সোর্স প্রস্তুত', stateEn: 'Source ready' },
-  { num: '14', bn: 'হাইব্রিড ISO বিল্ড পাইপলাইন', en: 'Hybrid ISO Build Pipeline', entry: 'build/build-iso.sh', stateBn: 'বাহ্যিক বিল্ড প্রয়োজন', stateEn: 'External host required' },
-  { num: '15', bn: 'ভেরিফিকেশন ও QEMU BIOS টেস্ট', en: 'Verification & QEMU BIOS Test', entry: 'build/test-qemu.sh', stateBn: 'সিনট্যাক্স পরীক্ষিত', stateEn: 'Syntax checked' },
+  { num: '14', bn: 'হাইব্রিড ISO বিল্ড পাইপলাইন', en: 'Hybrid ISO Build Pipeline', entry: 'scripts/build-iso.sh', stateBn: 'বাহ্যিক বিল্ড প্রয়োজন', stateEn: 'External host required' },
+  { num: '15', bn: 'ভেরিফিকেশন ও QEMU BIOS টেস্ট', en: 'Verification & QEMU BIOS Test', entry: 'scripts/test-qemu.sh', stateBn: 'সিনট্যাক্স পরীক্ষিত', stateEn: 'Syntax checked' },
 ];
 
 function formatBytes(bytes: number): string {
@@ -166,8 +166,8 @@ export function OverviewPanel({
             </p>
             <p className="mt-1 text-xs text-[#BDB8B0]">
               {lang === 'bn'
-                ? `এই কন্টেইনারে (${envData.uname}) debootstrap, mksquashfs, xorriso এবং qemu-system-i386 নেই। তাই কোনো ভুয়া ISO তৈরি বা সফল QEMU বুট দাবি করা হচ্ছে না। সম্পূর্ণ সোর্স আর্কাইভ ডাউনলোড করে যেকোনো Debian/Ubuntu Linux মেশিনে "sudo ./build/build-iso.sh" চালালেই আসল bootable DARKOS-X86.iso তৈরি হবে।`
-                : `This sandbox (${envData.uname}) does not include debootstrap, mksquashfs, xorriso, or qemu-system-i386. No fabricated ISO or boot test is claimed here. Download the source archive and run "sudo ./build/build-iso.sh" on a Debian/Ubuntu Linux host to build a real bootable DARKOS-X86.iso.`}
+                ? `এই কন্টেইনারে (${envData.uname}) debootstrap, mksquashfs, xorriso এবং qemu-system-i386 নেই। তাই কোনো ভুয়া ISO তৈরি বা সফল QEMU বুট দাবি করা হচ্ছে না। সম্পূর্ণ সোর্স আর্কাইভ ডাউনলোড করে যেকোনো Debian/Ubuntu Linux মেশিনে "sudo ./scripts/build-iso.sh" চালালেই আসল bootable DARKOS-X86.iso তৈরি হবে।`
+                : `This sandbox (${envData.uname}) does not include debootstrap, mksquashfs, xorriso, or qemu-system-i386. No fabricated ISO or boot test is claimed here. Download the source archive and run "sudo ./scripts/build-iso.sh" on a Debian/Ubuntu Linux host to build a real bootable DARKOS-X86.iso.`}
             </p>
           </div>
         </section>

@@ -248,7 +248,7 @@ async function startServer() {
   });
 
   app.post('/api/verify', async (_req, res) => {
-    const verifyScript = path.join(DARKOS_ROOT, 'build/verify-repo.sh');
+    const verifyScript = path.join(DARKOS_ROOT, 'scripts/verify-repo.sh');
     try {
       const { stdout, stderr } = await execFileAsync('bash', [verifyScript], { timeout: 30000 });
       res.json({ ok: true, exitCode: 0, output: `${stdout}${stderr}`.trim() });

@@ -16,17 +16,17 @@ const COMMANDS = [
   {
     titleBn: '২. সোর্স আর্কাইভ এক্সট্রাক্ট ও ভেরিফাই',
     titleEn: '2. Extract and verify source archive',
-    cmd: 'tar -xzf darkos-x86-source.tar.gz && cd darkos && ./build/verify-repo.sh && ./build/check-deps.sh',
+    cmd: 'tar -xzf darkos-x86-source.tar.gz && cd darkos && ./scripts/verify-repo.sh && ./scripts/check-deps.sh',
   },
   {
     titleBn: '৩. আসল DARKOS-X86.iso বিল্ড করুন',
     titleEn: '3. Build bootable DARKOS-X86.iso',
-    cmd: 'sudo ./build/build-iso.sh',
+    cmd: 'sudo ./scripts/build-iso.sh',
   },
   {
     titleBn: '৪. QEMU Legacy BIOS-এ ৩ GB RAM টেস্ট',
     titleEn: '4. Test Legacy BIOS boot in QEMU (3 GB RAM)',
-    cmd: './build/test-qemu.sh out/DARKOS-X86.iso',
+    cmd: './scripts/test-qemu.sh out/DARKOS-X86.iso',
   },
   {
     titleBn: '৫. নিরাপদ USB পেনড্রাইভ রাইট (/dev/sdX)',

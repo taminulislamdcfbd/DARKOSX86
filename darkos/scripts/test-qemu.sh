@@ -9,7 +9,7 @@ RAM_MB="${RAM_MB:-3072}"
 DISK_IMG="${DISK_IMG:-${ROOT_DIR}/work/darkos-test-disk.qcow2}"
 
 if [[ ! -f "${ISO_PATH}" ]]; then
-  echo "ERROR: ISO not found at ${ISO_PATH}. Build it first with sudo ./build/build-iso.sh" >&2
+  echo "ERROR: ISO not found at ${ISO_PATH}. Build it first with sudo ./scripts/build-iso.sh" >&2
   exit 1
 fi
 

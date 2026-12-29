@@ -19,23 +19,23 @@
 - `drivers/` — Stage 11 HP Compaq nx7300 hardware mapping, Intel GMA 950 Xorg config, boot-time `darkos-hwdetect.sh`, and firmware manifest.
 - `optimization/` — Stage 13 3 GB RAM tuning (`tune-3gb-ram.sh`, ZRAM LZ4, `earlyoom`, disabled services list).
 - `recovery/` — Stage 17 interactive CLI recovery utility and `tar.gz` + SHA-256 backup tool.
-- `build/` — Stage 14–15 `build-iso.sh`, `check-deps.sh`, `verify-repo.sh`, and `test-qemu.sh`.
+- `scripts/` — Stage 14–15 `build-iso.sh`, `check-deps.sh`, `verify-repo.sh`, and `test-qemu.sh`.
 - `branding/` — Custom logo emblem and obsidian/gold/red desktop wallpaper assets.
 - `docs/` — Installation Guide, Hardware Compatibility Report, Troubleshooting Guide, and Build Instructions.
 
 ## Quick Verification & Build (on Debian/Ubuntu Build Host)
 
 ```bash
-chmod +x build/*.sh kernel/*.sh base/*.sh base/hooks/*.sh live/*.sh live/scripts/*.sh desktop/*.sh desktop/apps/*.sh drivers/*.sh optimization/*.sh recovery/*.sh
-./build/verify-repo.sh
-./build/check-deps.sh
-sudo ./build/build-iso.sh
+chmod +x scripts/*.sh kernel/*.sh base/*.sh base/hooks/*.sh live/*.sh live/scripts/*.sh desktop/*.sh desktop/apps/*.sh drivers/*.sh optimization/*.sh recovery/*.sh
+./scripts/verify-repo.sh
+./scripts/check-deps.sh
+sudo ./scripts/build-iso.sh
 # Optional: compile custom 6.1 LTS i686 kernel instead of Debian binary kernel:
-# sudo BUILD_CUSTOM_KERNEL=1 ./build/build-iso.sh
+# sudo BUILD_CUSTOM_KERNEL=1 ./scripts/build-iso.sh
 # Test in QEMU Legacy BIOS (3 GB RAM):
-./build/test-qemu.sh out/DARKOS-X86.iso
+./scripts/test-qemu.sh out/DARKOS-X86.iso
 ```
 
 ## Important Honest Testing Disclosure
 
-Static syntax verification (`bash -n`, `py_compile`, XML parsing, and manifest architecture checks) executes directly in this workspace via `./build/verify-repo.sh`. Full ISO generation, real USB boot, HDD/SSD installation, and QEMU Legacy BIOS boot testing **have not been executed** in the sandboxed gVisor container because `debootstrap`, `mksquashfs`, `xorriso`, `isolinux`, and `qemu-system-i386` are unavailable there. Run `./build/build-iso.sh` and `./build/test-qemu.sh` on a Debian/Ubuntu host before claiming boot/install verification.
+Static syntax verification (`bash -n`, `py_compile`, XML parsing, and manifest architecture checks) executes directly in this workspace via `./scripts/verify-repo.sh`. Full ISO generation, real USB boot, HDD/SSD installation, and QEMU Legacy BIOS boot testing **have not been executed** in the sandboxed gVisor container because `debootstrap`, `mksquashfs`, `xorriso`, `isolinux`, and `qemu-system-i386` are unavailable there. Run `./scripts/build-iso.sh` and `./scripts/test-qemu.sh` on a Debian/Ubuntu host before claiming boot/install verification.
