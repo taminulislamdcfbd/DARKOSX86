@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Fix Browser & Wi-Fi
+Name[bn]=ব্রাউজার ও ইন্টারনেট ফিক্স
+Comment=Fix blank/loading browser pages, disable IPv6 stalls, tune Wi-Fi MTU & clear cache
+Exec=xfce4-terminal --title="DARKOS Browser & Wi-Fi Fix" -e /usr/local/bin/darkos-net-fix
+Icon=network-wireless
+Terminal=false
+Categories=Network;System;

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=DARKOS NotePad
+Name[bn]=নোটপ্যাড (ডার্ক এডিটর)
+Comment=Dark Linux-style code & text editor with tabs, line numbers & syntax highlighting
+Exec=/usr/local/bin/darkos-notepad %F
+Icon=accessories-text-editor
+Terminal=false
+Categories=Utility;TextEditor;Development;
+MimeType=text/plain;text/x-python;text/x-shellscript;text/markdown;

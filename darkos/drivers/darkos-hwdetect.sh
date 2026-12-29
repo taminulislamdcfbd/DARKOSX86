@@ -51,4 +51,13 @@ LOG_FILE="/var/log/darkos-hwdetect.log"
     nmcli radio wifi on 2>/dev/null || true
     nmcli device wifi rescan 2>/dev/null || true
   fi
+
+  # Prevent large TLS/JS bundles (e.g. YouTube) from hanging on b43/PPPoE/hotspot MTU issues
+  if command -v ip >/dev/null 2>&1; then
+    while IFS= read -r wiface; do
+      [[ -z "${wiface}" ]] && continue
+      ip link set dev "${wiface}" mtu 1400 2>/dev/null || true
+      echo "INFO: Set wireless interface ${wiface} MTU=1400"
+    done < <(ip -o link show | awk -F': ' '/wl/{print $2}' || true)
+  fi
 } >>"${LOG_FILE}" 2>&1

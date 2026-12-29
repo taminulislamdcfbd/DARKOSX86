@@ -136,6 +136,27 @@ zenity
 # Chromium is the open-source browser engine behind Google Chrome and ships
 # official native i386 packages in Debian 12 Bookworm (Google Chrome dropped i386 in 2016).
 chromium
+chromium-common
+chromium-sandbox
+libgl1-mesa-dri
+libglx-mesa0
+libegl-mesa0
+libgbm1
+libgles2
+libnss3
+fonts-noto-color-emoji
+gir1.2-webkit2-4.1
+gir1.2-webkit2-4.0
+libwebkit2gtk-4.1-0
+libwebkit2gtk-4.0-37
+glib-networking
+gir1.2-soup-3.0
+gir1.2-soup-2.4
+gstreamer1.0-plugins-base
+gstreamer1.0-plugins-good
+gstreamer1.0-libav
+gir1.2-gtksource-4
+gir1.2-gtksource-3.0
 firefox-esr
 netsurf-gtk
 curl

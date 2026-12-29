@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Telegram
+Name[bn]=টেলিগ্রাম (DARKOS)
+Comment=Lightweight Telegram app for 32-bit DARKOS X86 (stays logged in)
+Exec=/usr/local/bin/darkos-telegram
+Icon=internet-chat
+Terminal=false
+Categories=Network;InstantMessaging;Chat;

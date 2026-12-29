@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # DARKOS X86 Master ISO Builder (Hybrid Legacy BIOS i386/i686)
-# Runs all build stages cleanly and emits out/DARKOS-X86.iso + SHA-256 checksum.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -20,10 +19,8 @@ if [[ "${EUID}" -ne 0 ]]; then
 fi
 
 "${SCRIPT_DIR}/check-deps.sh"
-
 mkdir -p "${WORK_DIR}" "${OUT_DIR}"
 
-# Optional Stage 2: Custom Linux 6.1 LTS i686 kernel compilation
 if [[ "${BUILD_CUSTOM_KERNEL:-0}" == "1" ]]; then
   echo "[DARKOS Build] Compiling custom 32-bit i686 kernel..."
   WORK_DIR="${WORK_DIR}/kernel" OUTPUT_DIR="${WORK_DIR}/debs" \
@@ -32,15 +29,12 @@ if [[ "${BUILD_CUSTOM_KERNEL:-0}" == "1" ]]; then
   cp -f "${WORK_DIR}/debs"/linux-image-*darkos*.deb "${CHROOT_DIR}/tmp/darkos-build/custom-debs/" || true
 fi
 
-# Stage 4: Build Debian 12 Bookworm (i386) rootfs
 echo "[DARKOS Build] Building base rootfs..."
 CHROOT_DIR="${CHROOT_DIR}" bash "${ROOT_DIR}/base/build-base.sh"
 
-# Stage 5: Assemble SquashFS live filesystem + kernel/initrd
 echo "[DARKOS Build] Assembling live SquashFS..."
 CHROOT_DIR="${CHROOT_DIR}" ISO_ROOT="${ISO_ROOT}" bash "${ROOT_DIR}/live/build-live.sh"
 
-# Stage 6: Populate ISOLINUX / SYSLINUX BIOS boot modules defensively
 echo "[DARKOS Build] Copying ISOLINUX/SYSLINUX BIOS modules..."
 mkdir -p "${ISO_ROOT}/isolinux"
 
@@ -76,7 +70,6 @@ for mod in ldlinux.c32 vesamenu.c32 menu.c32 libcom32.c32 libutil.c32 poweroff.c
     || echo "  ! Optional module skipped: ${mod}"
 done
 
-# Stage 7: Build hybrid Legacy BIOS ISO with xorriso
 echo "[DARKOS Build] Generating hybrid ISO: ${ISO_PATH}"
 rm -f "${ISO_PATH}" "${ISO_PATH}.sha256"
 

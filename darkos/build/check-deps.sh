@@ -34,7 +34,6 @@ for tool in "${REQUIRED_TOOLS[@]}"; do
   fi
 done
 
-# Check ISOLINUX / SYSLINUX BIOS boot assets
 ISOLINUX_BIN=""
 for p in /usr/lib/ISOLINUX/isolinux.bin /usr/share/syslinux/isolinux.bin; do
   if [[ -f "${p}" ]]; then ISOLINUX_BIN="${p}"; break; fi

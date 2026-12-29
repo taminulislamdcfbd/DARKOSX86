@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # DARKOS X86 Repository Integrity & Syntax Verifier
-# Safe to run on any Linux host without root or ISO build tools.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -15,7 +14,6 @@ fail() { printf "  [FAIL] %s\n" "$1" >&2; ERRORS=$((ERRORS + 1)); }
 echo "DARKOS X86 Repository Verification"
 echo "----------------------------------"
 
-# 1. Shell script syntax checks
 echo "[1/5] Checking shell scripts (bash -n)..."
 while IFS= read -r -d '' f; do
   CHECKED=$((CHECKED + 1))
@@ -26,7 +24,6 @@ while IFS= read -r -d '' f; do
   fi
 done < <(find "${ROOT_DIR}" -type f -name '*.sh' -print0 | sort -z)
 
-# 2. Python syntax checks
 echo "[2/5] Checking Python scripts (py_compile)..."
 while IFS= read -r -d '' f; do
   CHECKED=$((CHECKED + 1))
@@ -37,7 +34,6 @@ while IFS= read -r -d '' f; do
   fi
 done < <(find "${ROOT_DIR}" -type f -name '*.py' -print0 | sort -z)
 
-# 3. XML configuration checks
 echo "[3/5] Checking XML configuration files..."
 while IFS= read -r -d '' f; do
   CHECKED=$((CHECKED + 1))
@@ -48,7 +44,6 @@ while IFS= read -r -d '' f; do
   fi
 done < <(find "${ROOT_DIR}" -type f -name '*.xml' -print0 | sort -z)
 
-# 4. Ensure package manifest contains zero 64-bit-only (amd64) packages
 echo "[4/5] Checking 32-bit manifest policy..."
 MANIFEST="${ROOT_DIR}/config/packages.manifest"
 if [[ -f "${MANIFEST}" ]]; then
@@ -62,7 +57,6 @@ else
   fail "Missing config/packages.manifest"
 fi
 
-# 5. Check critical branding & Polkit assets
 echo "[5/5] Checking required branding & desktop assets..."
 for asset in \
   "branding/assets/darkos-wallpaper.png" \

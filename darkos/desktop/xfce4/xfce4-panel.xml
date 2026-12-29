@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DARKOS X86 Windows-style bottom taskbar with Round Start Menu Logo, quick-launch pinned apps, tasklist, tray, 12h clock & Show Desktop -->
+<!-- DARKOS X86 Windows-style bottom taskbar: Start Logo, Browser, Telegram, Files, Terminal, NotePad, Recorder, Tasklist, Tray, 12h Clock & Show Desktop -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="array">
@@ -25,6 +25,7 @@
         <value type="int" value="12"/>
         <value type="int" value="13"/>
         <value type="int" value="14"/>
+        <value type="int" value="16"/>
         <value type="int" value="15"/>
         <value type="int" value="3"/>
         <value type="int" value="4"/>
@@ -52,27 +53,32 @@
     </property>
     <property name="plugin-10" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="darkos-chromium.desktop"/>
+        <value type="string" value="darkos-browser.desktop"/>
       </property>
     </property>
     <property name="plugin-11" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="xfce4-file-manager.desktop"/>
+        <value type="string" value="darkos-telegram.desktop"/>
       </property>
     </property>
     <property name="plugin-12" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="xfce4-terminal-emulator.desktop"/>
+        <value type="string" value="xfce4-file-manager.desktop"/>
       </property>
     </property>
     <property name="plugin-13" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="darkos-recorder.desktop"/>
+        <value type="string" value="xfce4-terminal-emulator.desktop"/>
       </property>
     </property>
     <property name="plugin-14" type="string" value="launcher">
       <property name="items" type="array">
-        <value type="string" value="darkos-wallpaper-manager.desktop"/>
+        <value type="string" value="darkos-notepad.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-16" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="darkos-recorder.desktop"/>
       </property>
     </property>
     <property name="plugin-15" type="string" value="separator">
