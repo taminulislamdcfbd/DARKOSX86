@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DARKOS Start
+Comment=Windows 11-style centered Start Menu
+Exec=/usr/local/bin/darkos-start-menu
+Icon=/usr/share/pixmaps/darkos-start-logo.png
+Terminal=false
+NoDisplay=true

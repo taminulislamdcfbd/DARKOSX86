@@ -1,18 +1,18 @@
-# DARKOS Obsidian GTK2 Theme (keeps nm-applet and legacy popups dark)
-gtk-color-scheme = "bg_color:#0a0a0d\nfg_color:#f2f0eb\nbase_color:#131318\ntext_color:#f2f0eb\nselected_bg_color:#c43030\nselected_fg_color:#ffffff\ntooltip_bg_color:#131318\ntooltip_fg_color:#d4a43a"
+# DARKOS 11 Fluent Dark GTK2 Theme (keeps nm-applet and legacy popups sleek dark)
+gtk-color-scheme = "bg_color:#191b22\nfg_color:#f3f6fb\nbase_color:#21242d\ntext_color:#f3f6fb\nselected_bg_color:#0067c0\nselected_fg_color:#ffffff\ntooltip_bg_color:#21242d\ntooltip_fg_color:#60cdff"
 
 style "darkos-default" {
     bg[NORMAL]      = @bg_color
-    bg[PRELIGHT]    = "#1d1d26"
-    bg[ACTIVE]      = "#241918"
+    bg[PRELIGHT]    = "#2b2f3b"
+    bg[ACTIVE]      = "#243044"
     bg[SELECTED]    = @selected_bg_color
-    bg[INSENSITIVE] = "#101014"
+    bg[INSENSITIVE] = "#14161c"
 
     fg[NORMAL]      = @fg_color
-    fg[PRELIGHT]    = "#d4a43a"
-    fg[ACTIVE]      = "#d4a43a"
+    fg[PRELIGHT]    = "#60cdff"
+    fg[ACTIVE]      = "#60cdff"
     fg[SELECTED]    = @selected_fg_color
-    fg[INSENSITIVE] = "#6e6a63"
+    fg[INSENSITIVE] = "#7d8699"
 
     base[NORMAL]    = @base_color
     base[SELECTED]  = @selected_bg_color

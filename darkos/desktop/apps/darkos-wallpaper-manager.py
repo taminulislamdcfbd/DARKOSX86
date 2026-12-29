@@ -106,8 +106,8 @@ class DarkosWallpaperManager(Gtk.Window):
 
         title = Gtk.Label()
         title.set_markup(
-            "<span size='large' weight='bold' foreground='#d4a43a'>DARKOS Wallpaper Manager</span>\n"
-            "<span size='small' foreground='#a8a29e'>Choose a built-in wallpaper or pick any PNG/JPG image from your computer</span>"
+            "<span size='large' weight='bold' foreground='#60cdff'>Wallpaper &amp; Personalization</span>\n"
+            "<span size='small' foreground='#9aa5b8'>Choose a built-in wallpaper or pick any PNG/JPG image from your computer</span>"
         )
         title.set_xalign(0)
         root.pack_start(title, False, False, 0)

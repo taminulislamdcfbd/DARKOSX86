@@ -52,12 +52,22 @@ LOG_FILE="/var/log/darkos-hwdetect.log"
     nmcli device wifi rescan 2>/dev/null || true
   fi
 
-  # Prevent large TLS/JS bundles (e.g. YouTube) from hanging on b43/PPPoE/hotspot MTU issues
+  # Prevent large TLS/JS bundles (e.g. YouTube) and fe80:: IPv6 DNS from stalling browsers
+  sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1 || true
+  sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1 || true
+  sysctl -w net.ipv4.tcp_mtu_probing=1 >/dev/null 2>&1 || true
   if command -v ip >/dev/null 2>&1; then
     while IFS= read -r wiface; do
       [[ -z "${wiface}" ]] && continue
+      sysctl -w "net.ipv6.conf.${wiface}.disable_ipv6=1" >/dev/null 2>&1 || true
       ip link set dev "${wiface}" mtu 1400 2>/dev/null || true
-      echo "INFO: Set wireless interface ${wiface} MTU=1400"
+      echo "INFO: Set wireless interface ${wiface} MTU=1400 and disabled IPv6"
     done < <(ip -o link show | awk -F': ' '/wl/{print $2}' || true)
+  fi
+  if [[ -x /usr/local/sbin/darkos-net-autoheal ]]; then
+    /usr/local/sbin/darkos-net-autoheal || true
+  elif [[ -f /etc/resolv.conf ]]; then
+    sed -i '/^nameserver[[:space:]]\+fe80:/d' /etc/resolv.conf 2>/dev/null || true
+    grep -q '^options ' /etc/resolv.conf 2>/dev/null || echo 'options timeout:2 attempts:2 single-request-reopen' >>/etc/resolv.conf
   fi
 } >>"${LOG_FILE}" 2>&1

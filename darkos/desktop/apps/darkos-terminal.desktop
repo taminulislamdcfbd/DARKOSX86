@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+Name[bn]=টার্মিনাল (লিনাক্স Bash)
+Comment=Full Debian 12 Linux Bash terminal with cybersecurity & network tools
+Exec=/usr/local/bin/darkos-terminal
+Icon=utilities-terminal
+Terminal=false
+Categories=System;TerminalEmulator;

@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- DARKOS X86 Windows-like keyboard shortcuts -->
+<!-- DARKOS 11 Windows 11-like keyboard shortcuts -->
 <channel name="xfce4-keyboard-shortcuts" version="1.0">
   <property name="commands" type="empty">
     <property name="custom" type="empty">
-      <property name="&lt;Primary&gt;Escape" type="string" value="xfce4-popup-whiskermenu"/>
+      <property name="&lt;Primary&gt;Escape" type="string" value="/usr/local/bin/darkos-start-menu"/>
+      <property name="&lt;Super&gt;s" type="string" value="/usr/local/bin/darkos-start-menu --search"/>
       <property name="&lt;Super&gt;e" type="string" value="thunar"/>
       <property name="&lt;Super&gt;r" type="string" value="xfce4-appfinder"/>
       <property name="&lt;Super&gt;t" type="string" value="/usr/local/bin/darkos-terminal"/>
+      <property name="&lt;Super&gt;b" type="string" value="/usr/local/bin/darkos-browser"/>
+      <property name="&lt;Super&gt;i" type="string" value="/usr/local/bin/darkos-settings"/>
       <property name="&lt;Super&gt;w" type="string" value="/usr/local/bin/darkos-wallpaper-manager"/>
       <property name="&lt;Primary&gt;&lt;Shift&gt;Escape" type="string" value="/usr/local/bin/darkos-monitor"/>
       <property name="Print" type="string" value="xfce4-screenshooter"/>

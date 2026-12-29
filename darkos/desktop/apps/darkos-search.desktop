@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Search
+Comment=Search apps, settings, cyber tools, and the web
+Exec=/usr/local/bin/darkos-start-menu --search
+Icon=edit-find-symbolic
+Terminal=false
+NoDisplay=true

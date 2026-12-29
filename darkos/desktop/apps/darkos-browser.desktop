@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=DARKOS Browser
-Name[bn]=DARKOS ব্রাউজার (ফাস্ট ও সেফ)
-Comment=Ultra-light crash-proof WebKit2GTK browser tuned for 32-bit laptops & GMA 950
+Name=Browser
+Name[bn]=ব্রাউজার (ফাস্ট ও সেফ)
+Comment=Fast, stable Windows 11-style web browser with automatic Wi-Fi & DNS protection
 Exec=/usr/local/bin/darkos-browser %u
 Icon=web-browser
 Terminal=false

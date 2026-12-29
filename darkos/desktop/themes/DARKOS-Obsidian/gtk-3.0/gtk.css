@@ -1,12 +1,13 @@
-/* DARKOS Obsidian GTK3 Theme — Unique Black, Antique Gold & Crimson Red (Windows-like feel) */
-@define-color darkos_bg #0a0a0d;
-@define-color darkos_surface #131319;
-@define-color darkos_elevated #1b1b24;
-@define-color darkos_border #2c2c38;
-@define-color darkos_fg #f3f1ec;
-@define-color darkos_muted #a8a29e;
-@define-color darkos_gold #d4a43a;
-@define-color darkos_red #c43030;
+/* DARKOS 11 Fluent Dark GTK3 Theme — Windows 11 Mica-inspired Dark UI */
+@define-color darkos_bg #191b22;
+@define-color darkos_surface #21242d;
+@define-color darkos_elevated #2b2f3b;
+@define-color darkos_border #353b4a;
+@define-color darkos_fg #f3f6fb;
+@define-color darkos_muted #9aa5b8;
+@define-color darkos_accent #60cdff;
+@define-color darkos_accent_dark #0067c0;
+@define-color darkos_danger #e85858;
 
 window, .background {
     background-color: @darkos_bg;
@@ -20,144 +21,150 @@ headerbar, .titlebar {
     box-shadow: none;
 }
 
-/* Windows-like Dark Taskbar */
+/* Windows 11 Centered Dark Taskbar */
 .xfce4-panel {
-    background-color: rgba(10, 10, 14, 0.96);
+    background-color: rgba(24, 27, 36, 0.94);
     color: @darkos_fg;
-    border-top: 1px solid rgba(212, 164, 58, 0.35);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .xfce4-panel button {
-    border: none;
-    border-radius: 5px;
-    padding: 2px 6px;
-    margin: 2px 1px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 3px 7px;
+    margin: 3px 2px;
     background-color: transparent;
+    color: @darkos_fg;
 }
 
 .xfce4-panel button:hover {
-    background-color: @darkos_elevated;
-    color: @darkos_gold;
+    background-color: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
 }
 
 .xfce4-panel button:checked,
 .xfce4-panel button:active {
-    background-color: rgba(196, 48, 48, 0.22);
-    color: @darkos_gold;
-    border-bottom: 2px solid @darkos_gold;
-}
-
-#whiskermenu-button {
-    background-color: rgba(196, 48, 48, 0.16);
-    border: 1px solid rgba(212, 164, 58, 0.45);
-    border-radius: 6px;
-    font-weight: bold;
-    color: @darkos_gold;
-    padding: 2px 10px 2px 6px;
-}
-
-#whiskermenu-button:hover {
-    background-color: rgba(212, 164, 58, 0.22);
-    border-color: @darkos_gold;
+    background-color: rgba(255, 255, 255, 0.11);
     color: #ffffff;
+    border-bottom: 2px solid @darkos_accent;
 }
 
-/* Whisker Start Menu */
-#whiskermenu-window {
-    background-color: rgba(12, 12, 16, 0.98);
-    border: 1px solid rgba(212, 164, 58, 0.45);
-    border-radius: 8px;
+/* Clean clock padding */
+#clock-button {
+    font-size: 11px;
+    padding: 2px 10px;
 }
 
+/* Standard Fluent Buttons */
 button {
     background-color: @darkos_surface;
     color: @darkos_fg;
     border: 1px solid @darkos_border;
-    border-radius: 6px;
+    border-radius: 7px;
     padding: 5px 12px;
 }
 
 button:hover {
     background-color: @darkos_elevated;
-    border-color: @darkos_gold;
-    color: @darkos_gold;
+    border-color: rgba(96, 205, 255, 0.55);
+    color: #ffffff;
 }
 
 button.suggested-action {
-    background-color: @darkos_gold;
-    color: #0a0a0d;
-    border-color: @darkos_gold;
+    background-color: @darkos_accent_dark;
+    color: #ffffff;
+    border-color: @darkos_accent;
     font-weight: bold;
+}
+
+button.suggested-action:hover {
+    background-color: #0b78d8;
+    color: #ffffff;
 }
 
 button.destructive-action {
-    background-color: @darkos_red;
+    background-color: @darkos_danger;
     color: #ffffff;
-    border-color: @darkos_gold;
+    border-color: #ff7a7a;
     font-weight: bold;
 }
 
-button.destructive-action:hover {
-    background-color: #df3a3a;
-    color: #ffffff;
-}
-
 entry, textview, treeview, combobox button {
-    background-color: @darkos_surface;
+    background-color: #14161c;
     color: @darkos_fg;
     border: 1px solid @darkos_border;
-    border-radius: 5px;
+    border-radius: 7px;
+}
+
+entry:focus {
+    border-color: @darkos_accent;
 }
 
 frame > border {
     border-color: @darkos_border;
-    border-radius: 6px;
+    border-radius: 9px;
     background-color: @darkos_surface;
 }
 
 treeview:selected, row:selected, flowboxchild:selected {
-    background-color: rgba(212, 164, 58, 0.20);
-    color: @darkos_gold;
-    border: 1px solid @darkos_gold;
-    border-radius: 5px;
+    background-color: rgba(96, 205, 255, 0.18);
+    color: #ffffff;
+    border: 1px solid rgba(96, 205, 255, 0.65);
+    border-radius: 7px;
 }
 
 menu {
-    background-color: @darkos_surface;
+    background-color: #20232c;
     color: @darkos_fg;
-    border: 1px solid rgba(212, 164, 58, 0.35);
-    border-radius: 6px;
-    padding: 4px;
+    border: 1px solid #383f50;
+    border-radius: 10px;
+    padding: 5px;
 }
 
 menuitem {
-    border-radius: 4px;
-    padding: 4px 10px;
+    border-radius: 6px;
+    padding: 5px 12px;
 }
 
 menuitem:hover {
-    background-color: @darkos_red;
+    background-color: @darkos_accent_dark;
     color: #ffffff;
 }
 
 progressbar trough {
-    background-color: @darkos_surface;
+    background-color: #14161c;
     border: 1px solid @darkos_border;
     border-radius: 4px;
 }
 
 progressbar progress {
-    background-color: @darkos_gold;
+    background-color: @darkos_accent;
     border-radius: 4px;
 }
 
 scrollbar slider {
-    background-color: #3a3a46;
-    border-radius: 4px;
+    background-color: #41485a;
+    border-radius: 5px;
     min-width: 7px;
     min-height: 7px;
 }
 
 scrollbar slider:hover {
-    background-color: @darkos_gold;
+    background-color: @darkos_accent;
+}
+
+/* Clean Windows 11-style Desktop Icon text */
+XfdesktopIconView.view {
+    background-color: transparent;
+    color: #f4f6fb;
+    border-radius: 6px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+}
+
+XfdesktopIconView.view:active,
+XfdesktopIconView.view:selected {
+    background-color: rgba(96, 205, 255, 0.24);
+    border: 1px solid rgba(96, 205, 255, 0.65);
+    color: #ffffff;
 }

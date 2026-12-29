@@ -5,8 +5,11 @@ set -euo pipefail
 
 SRC="/tmp/darkos-build"
 
-echo "[DARKOS Desktop] Installing custom Captain X DarkRoot / DARKOS branding assets..."
+echo "[DARKOS Desktop] Installing Windows 11-style Fluent Dark wallpaper & Start icon..."
 install -D -m 644 "${SRC}/branding/assets/darkos-wallpaper.png" /usr/share/backgrounds/darkos/wallpaper.png
+if [[ -f "${SRC}/branding/assets/darkos-wallpaper-classic.png" ]]; then
+  install -D -m 644 "${SRC}/branding/assets/darkos-wallpaper-classic.png" /usr/share/backgrounds/darkos/darkos-classic.png
+fi
 install -D -m 644 "${SRC}/branding/assets/darkos-start-logo.png" /usr/share/pixmaps/darkos-start-logo.png
 
 # Replace default Debian/XFCE blue backgrounds so custom wallpaper ALWAYS renders on first boot
@@ -18,9 +21,9 @@ cp -f /usr/share/backgrounds/darkos/wallpaper.png /usr/share/images/desktop-base
 
 # Generate additional sleek built-in dark wallpapers if ImageMagick is available
 if command -v convert >/dev/null 2>&1; then
-  convert -size 1280x800 radial-gradient:'#2a1215-#09090c' /usr/share/backgrounds/darkos/obsidian-crimson.png || true
-  convert -size 1280x800 radial-gradient:'#2a210f-#09090c' /usr/share/backgrounds/darkos/obsidian-gold.png || true
-  convert -size 1280x800 gradient:'#111119-#07070a' /usr/share/backgrounds/darkos/obsidian-night.png || true
+  convert -size 1280x800 radial-gradient:'#13294b-#090c14' /usr/share/backgrounds/darkos/fluent-midnight.png || true
+  convert -size 1280x800 radial-gradient:'#2a1b3d-#090b12' /usr/share/backgrounds/darkos/fluent-nebula.png || true
+  convert -size 1280x800 gradient:'#141c2b-#090b10' /usr/share/backgrounds/darkos/fluent-slate.png || true
   convert "${SRC}/branding/assets/darkos-start-logo.png" -resize 64x64\! /usr/share/pixmaps/darkos-start-logo-sm.png || true
   if [[ -f /usr/share/pixmaps/darkos-start-logo-sm.png ]]; then
     cp -f /usr/share/pixmaps/darkos-start-logo-sm.png /usr/share/pixmaps/darkos-start-logo.png
@@ -56,9 +59,29 @@ echo "[DARKOS Desktop] Configuring LightDM login screen..."
 install -D -m 644 "${SRC}/desktop/lightdm/lightdm-gtk-greeter.conf" \
   /etc/lightdm/lightdm-gtk-greeter.conf
 
-echo "[DARKOS Desktop] Configuring built-in Wi-Fi (NetworkManager + b43/iwl3945 preload)..."
+echo "[DARKOS Desktop] Configuring built-in Wi-Fi (NetworkManager + b43/iwl3945 preload + automatic IPv4 DNS/MTU healing)..."
 install -D -m 644 "${SRC}/drivers/NetworkManager.conf" /etc/NetworkManager/NetworkManager.conf
+install -D -m 755 "${SRC}/drivers/darkos-net-autoheal.sh" /usr/local/sbin/darkos-net-autoheal
+install -D -m 755 "${SRC}/drivers/99-darkos-dns-mtu.sh" /etc/NetworkManager/dispatcher.d/99-darkos-dns-mtu
 install -D -m 644 "${SRC}/drivers/darkos-wifi.conf" /etc/modules-load.d/darkos-wifi.conf
+
+# Pre-seed clean IPv4-only /etc/resolv.conf so first boot never stalls on fe80:: IPv6 DNS
+rm -f /etc/resolv.conf 2>/dev/null || true
+cat >/etc/resolv.conf <<EOF
+nameserver 1.1.1.1
+nameserver 8.8.8.8
+nameserver 9.9.9.9
+options timeout:2 attempts:2 single-request-reopen
+EOF
+chmod 0644 /etc/resolv.conf
+
+# Allow silent background DNS/MTU healing with ZERO password prompts
+mkdir -p /etc/sudoers.d
+cat >/etc/sudoers.d/99-darkos-net-autoheal <<EOF
+%sudo ALL=(root) NOPASSWD: /usr/local/sbin/darkos-net-autoheal
+EOF
+chmod 0440 /etc/sudoers.d/99-darkos-net-autoheal
+
 mkdir -p /etc/modprobe.d
 cat >/etc/modprobe.d/darkos-b43.conf <<EOF
 # Enable broad hardware revision support on Broadcom BCM43xx chips (nx7300)
@@ -93,6 +116,7 @@ install -D -m 755 "${SRC}/installer/darkos_installer.py" /usr/local/lib/darkos-i
 cp -a "${SRC}/installer/backend" /usr/local/lib/darkos-installer/
 ln -sf /usr/local/lib/darkos-installer/darkos_installer.py /usr/local/bin/darkos-installer
 
+install -D -m 755 "${SRC}/desktop/apps/darkos-start-menu.py" /usr/local/bin/darkos-start-menu
 install -D -m 755 "${SRC}/desktop/apps/darkos-store.py" /usr/local/bin/darkos-store
 install -D -m 755 "${SRC}/desktop/apps/darkos-security-center.py" /usr/local/bin/darkos-security-center
 install -D -m 755 "${SRC}/desktop/apps/darkos-terminal.sh" /usr/local/bin/darkos-terminal
@@ -150,6 +174,9 @@ install -D -m 644 "${SRC}/desktop/apps/darkos-theme.desktop" /etc/xdg/autostart/
 
 # Desktop entries
 install -D -m 644 "${SRC}/installer/darkos-installer.desktop" /usr/share/applications/darkos-installer.desktop
+install -D -m 644 "${SRC}/desktop/apps/darkos-start-menu.desktop" /usr/share/applications/darkos-start-menu.desktop
+install -D -m 644 "${SRC}/desktop/apps/darkos-search.desktop" /usr/share/applications/darkos-search.desktop
+install -D -m 644 "${SRC}/desktop/apps/darkos-terminal.desktop" /usr/share/applications/darkos-terminal.desktop
 install -D -m 644 "${SRC}/desktop/apps/darkos-browser.desktop" /usr/share/applications/darkos-browser.desktop
 install -D -m 644 "${SRC}/desktop/apps/darkos-telegram.desktop" /usr/share/applications/darkos-telegram.desktop
 install -D -m 644 "${SRC}/desktop/apps/darkos-notepad.desktop" /usr/share/applications/darkos-notepad.desktop
@@ -214,7 +241,7 @@ Terminal=false
 Categories=System;Settings;
 EOF
 
-# Populate pinned Windows-like taskbar launcher directories (XFCE4 panel plugins 10-14, 16)
+# Populate centered Windows 11 taskbar launcher directories (XFCE4 panel plugins 1, 2, 10-14, 16)
 pin_launcher() {
   local pid="$1"
   local desktop_file="$2"
@@ -224,25 +251,27 @@ pin_launcher() {
     chmod 755 "/etc/skel/.config/xfce4/panel/launcher-${pid}/$(basename "${desktop_file}")"
   fi
 }
+pin_launcher 1 /usr/share/applications/darkos-start-menu.desktop
+pin_launcher 2 /usr/share/applications/darkos-search.desktop
 pin_launcher 10 /usr/share/applications/darkos-browser.desktop
 pin_launcher 11 /usr/share/applications/darkos-telegram.desktop
 pin_launcher 12 /usr/share/applications/xfce4-file-manager.desktop
-pin_launcher 13 /usr/share/applications/xfce4-terminal-emulator.desktop
+pin_launcher 13 /usr/share/applications/darkos-terminal.desktop
 pin_launcher 14 /usr/share/applications/darkos-notepad.desktop
 pin_launcher 16 /usr/share/applications/darkos-recorder.desktop
 
-# Place key desktop shortcuts directly on user Desktop (marked executable)
+# Place clean, uncluttered Windows 11-style shortcuts on Desktop (all trusted/executable)
 for df in \
   /usr/share/applications/darkos-installer.desktop \
   /usr/share/applications/darkos-browser.desktop \
   /usr/share/applications/darkos-telegram.desktop \
+  /usr/share/applications/darkos-terminal.desktop \
   /usr/share/applications/darkos-notepad.desktop \
-  /usr/share/applications/darkos-chromium.desktop \
   /usr/share/applications/darkos-recorder.desktop \
   /usr/share/applications/darkos-wallpaper-manager.desktop \
-  /usr/share/applications/darkos-net-fix.desktop \
-  /usr/share/applications/darkos-store.desktop \
-  /usr/share/applications/darkos-security-center.desktop; do
+  /usr/share/applications/darkos-settings.desktop \
+  /usr/share/applications/darkos-security-center.desktop \
+  /usr/share/applications/darkos-net-fix.desktop; do
   if [[ -f "${df}" ]]; then
     cp -f "${df}" /etc/skel/Desktop/
     chmod 755 "/etc/skel/Desktop/$(basename "${df}")"

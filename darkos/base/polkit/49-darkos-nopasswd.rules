@@ -22,6 +22,8 @@ polkit.addRule(function(action, subject) {
             prog === "/usr/local/bin/darkos-store" ||
             prog === "/usr/local/bin/darkos-update-center" ||
             prog === "/usr/local/bin/darkos-security-center" ||
+            prog === "/usr/local/bin/darkos-net-fix" ||
+            prog === "/usr/local/sbin/darkos-net-autoheal" ||
             prog === "/usr/local/sbin/darkos-recovery" ||
             prog === "/usr/bin/apt-get" ||
             prog === "/usr/bin/apt" ||
