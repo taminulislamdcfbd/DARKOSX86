@@ -16,8 +16,11 @@ cp -f /usr/share/backgrounds/darkos/wallpaper.png /usr/share/backgrounds/xfce/xf
 cp -f /usr/share/backgrounds/darkos/wallpaper.png /usr/share/backgrounds/xfce/xfce-stripes.png || true
 cp -f /usr/share/backgrounds/darkos/wallpaper.png /usr/share/images/desktop-base/default || true
 
-# Resize Start Menu logo cleanly to 64x64 for crisp taskbar rendering if ImageMagick is present
+# Generate additional sleek built-in dark wallpapers if ImageMagick is available
 if command -v convert >/dev/null 2>&1; then
+  convert -size 1280x800 radial-gradient:'#2a1215-#09090c' /usr/share/backgrounds/darkos/obsidian-crimson.png || true
+  convert -size 1280x800 radial-gradient:'#2a210f-#09090c' /usr/share/backgrounds/darkos/obsidian-gold.png || true
+  convert -size 1280x800 gradient:'#111119-#07070a' /usr/share/backgrounds/darkos/obsidian-night.png || true
   convert "${SRC}/branding/assets/darkos-start-logo.png" -resize 64x64\! /usr/share/pixmaps/darkos-start-logo-sm.png || true
   if [[ -f /usr/share/pixmaps/darkos-start-logo-sm.png ]]; then
     cp -f /usr/share/pixmaps/darkos-start-logo-sm.png /usr/share/pixmaps/darkos-start-logo.png
@@ -71,10 +74,18 @@ install -D -m 644 "${SRC}/desktop/xfce4/xfce4-desktop.xml" \
   /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
 install -D -m 644 "${SRC}/desktop/xfce4/xsettings.xml" \
   /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml
+install -D -m 644 "${SRC}/desktop/xfce4/xfce4-keyboard-shortcuts.xml" \
+  /etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard-shortcuts.xml
 install -D -m 644 "${SRC}/desktop/apps/terminalrc" \
   /etc/skel/.config/xfce4/terminal/terminalrc
 install -D -m 644 "${SRC}/desktop/apps/darkos-file-manager.conf" \
   /etc/skel/.config/Thunar/uca.xml
+
+echo "[DARKOS Desktop] Installing passwordless Polkit rules for trusted DARKOS tools..."
+install -D -m 644 "${SRC}/base/polkit/49-darkos-nopasswd.rules" \
+  /etc/polkit-1/rules.d/49-darkos-nopasswd.rules
+install -D -m 644 "${SRC}/base/polkit/49-darkos-nopasswd.pkla" \
+  /etc/polkit-1/localauthority/50-local.d/49-darkos-nopasswd.pkla
 
 echo "[DARKOS Desktop] Installing DARKOS applications & system tools..."
 mkdir -p /usr/local/bin /usr/local/sbin /etc/xdg/autostart /etc/skel/Desktop
@@ -91,6 +102,8 @@ install -D -m 755 "${SRC}/desktop/apps/darkos-wine-helper.sh" /usr/local/bin/dar
 install -D -m 755 "${SRC}/desktop/apps/darkos-settings.py" /usr/local/bin/darkos-settings
 install -D -m 755 "${SRC}/desktop/apps/darkos-monitor.py" /usr/local/bin/darkos-monitor
 install -D -m 755 "${SRC}/desktop/apps/darkos-update-center.py" /usr/local/bin/darkos-update-center
+install -D -m 755 "${SRC}/desktop/apps/darkos-recorder.py" /usr/local/bin/darkos-recorder
+install -D -m 755 "${SRC}/desktop/apps/darkos-wallpaper-manager.py" /usr/local/bin/darkos-wallpaper-manager
 install -D -m 755 "${SRC}/drivers/darkos-hwdetect.sh" /usr/local/sbin/darkos-hwdetect.sh
 install -D -m 755 "${SRC}/recovery/darkos-recovery.sh" /usr/local/sbin/darkos-recovery
 install -D -m 755 "${SRC}/recovery/darkos-backup.sh" /usr/local/bin/darkos-backup
@@ -98,15 +111,41 @@ install -D -m 755 "${SRC}/recovery/darkos-backup.sh" /usr/local/bin/darkos-backu
 # Hardware driver Xorg config (Intel GMA 950 on HP Compaq nx7300)
 install -D -m 644 "${SRC}/drivers/20-intel-gma950.conf" /etc/X11/xorg.conf.d/20-intel-gma950.conf
 
-# Browser privacy/RAM tuning
+# Browser crash/hang & RAM tuning (install to ALL Debian Firefox ESR pref locations)
 install -D -m 644 "${SRC}/desktop/apps/darkos-browser.conf" /etc/firefox-esr/syspref.js
+install -D -m 644 "${SRC}/desktop/apps/darkos-browser.conf" /etc/firefox-esr/firefox-esr.js
+install -D -m 644 "${SRC}/desktop/apps/darkos-browser.conf" /usr/lib/firefox-esr/defaults/pref/99-darkos.js
 
-# Login autostart enforcing wallpaper, dark theme, round Start logo & Wi-Fi unblock
+cat >/etc/profile.d/darkos-browser-env.sh <<EOF
+# Safer software rendering defaults for Intel 945GM / GMA 950 on 32-bit laptops
+export MOZ_DISABLE_GPU_SANDBOX=1
+export LIBGL_ALWAYS_SOFTWARE=1
+EOF
+chmod 0644 /etc/profile.d/darkos-browser-env.sh
+
+# Set tuned Chromium wrapper as default browser for HTTP/HTTPS links
+mkdir -p /etc/skel/.config
+cat >/etc/skel/.config/mimeapps.list <<EOF
+[Default Applications]
+text/html=darkos-chromium.desktop
+x-scheme-handler/http=darkos-chromium.desktop
+x-scheme-handler/https=darkos-chromium.desktop
+x-scheme-handler/about=darkos-chromium.desktop
+x-scheme-handler/unknown=darkos-chromium.desktop
+EOF
+if command -v update-alternatives >/dev/null 2>&1; then
+  update-alternatives --install /usr/bin/x-www-browser x-www-browser /usr/local/bin/darkos-chromium 200 || true
+  update-alternatives --set x-www-browser /usr/local/bin/darkos-chromium || true
+fi
+
+# Login autostart enforcing wallpaper, dark theme, round Start logo, GIO trust & Wi-Fi unblock
 install -D -m 644 "${SRC}/desktop/apps/darkos-theme.desktop" /etc/xdg/autostart/darkos-theme.desktop
 
 # Desktop entries
 install -D -m 644 "${SRC}/installer/darkos-installer.desktop" /usr/share/applications/darkos-installer.desktop
 install -D -m 644 "${SRC}/desktop/apps/darkos-chromium.desktop" /usr/share/applications/darkos-chromium.desktop
+install -D -m 644 "${SRC}/desktop/apps/darkos-recorder.desktop" /usr/share/applications/darkos-recorder.desktop
+install -D -m 644 "${SRC}/desktop/apps/darkos-wallpaper-manager.desktop" /usr/share/applications/darkos-wallpaper-manager.desktop
 install -D -m 644 "${SRC}/desktop/apps/darkos-wine.desktop" /usr/share/applications/darkos-wine.desktop
 
 cat >/usr/share/applications/darkos-store.desktop <<EOF
@@ -164,20 +203,39 @@ Terminal=false
 Categories=System;Settings;
 EOF
 
-# Place key desktop shortcuts directly on user Desktop
+# Populate pinned Windows-like taskbar launcher directories (XFCE4 panel plugins 10-14)
+pin_launcher() {
+  local pid="$1"
+  local desktop_file="$2"
+  if [[ -f "${desktop_file}" ]]; then
+    mkdir -p "/etc/skel/.config/xfce4/panel/launcher-${pid}"
+    cp -f "${desktop_file}" "/etc/skel/.config/xfce4/panel/launcher-${pid}/$(basename "${desktop_file}")"
+    chmod 755 "/etc/skel/.config/xfce4/panel/launcher-${pid}/$(basename "${desktop_file}")"
+  fi
+}
+pin_launcher 10 /usr/share/applications/darkos-chromium.desktop
+pin_launcher 11 /usr/share/applications/xfce4-file-manager.desktop
+pin_launcher 12 /usr/share/applications/xfce4-terminal-emulator.desktop
+pin_launcher 13 /usr/share/applications/darkos-recorder.desktop
+pin_launcher 14 /usr/share/applications/darkos-wallpaper-manager.desktop
+
+# Place key desktop shortcuts directly on user Desktop (marked executable)
 for df in \
   /usr/share/applications/darkos-installer.desktop \
   /usr/share/applications/darkos-chromium.desktop \
+  /usr/share/applications/darkos-recorder.desktop \
+  /usr/share/applications/darkos-wallpaper-manager.desktop \
   /usr/share/applications/darkos-store.desktop \
   /usr/share/applications/darkos-security-center.desktop; do
   if [[ -f "${df}" ]]; then
     cp -f "${df}" /etc/skel/Desktop/
-    chmod +x "/etc/skel/Desktop/$(basename "${df}")"
+    chmod 755 "/etc/skel/Desktop/$(basename "${df}")"
   fi
 done
 
-# Copy /etc/skel to live user home if present
+# Copy /etc/skel to live user home if present and mark all Desktop launchers executable
 if [[ -d /home/darkos ]]; then
   cp -a /etc/skel/. /home/darkos/
+  chmod 755 /home/darkos/Desktop/*.desktop 2>/dev/null || true
   chown -R darkos:darkos /home/darkos
 fi

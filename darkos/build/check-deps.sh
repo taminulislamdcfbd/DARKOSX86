@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Verifies that the external Debian/Ubuntu build host has all required tools for DARKOS-X86.iso.
+# DARKOS X86 Build Host Prerequisite Checker
 set -euo pipefail
 
-REQUIRED_CMDS=(
+REQUIRED_TOOLS=(
   debootstrap
   mksquashfs
   xorriso
@@ -14,37 +14,64 @@ REQUIRED_CMDS=(
   curl
 )
 
-REQUIRED_FILES=(
-  /usr/lib/ISOLINUX/isolinux.bin
-  /usr/lib/ISOLINUX/isohdpfx.bin
-  /usr/lib/syslinux/modules/bios/vesamenu.c32
+OPTIONAL_TOOLS=(
+  qemu-system-i386
+  qemu-system-x86_64
+  convert
+  desktop-file-validate
 )
 
-MISSING=0
 echo "DARKOS Build Host Dependency Check"
 echo "----------------------------------"
-for cmd in "${REQUIRED_CMDS[@]}"; do
-  if command -v "${cmd}" >/dev/null 2>&1; then
-    echo "  [OK]      ${cmd} -> $(command -v "${cmd}")"
+
+MISSING=0
+for tool in "${REQUIRED_TOOLS[@]}"; do
+  if path="$(command -v "${tool}" 2>/dev/null)"; then
+    printf "  [OK]      %-20s -> %s\n" "${tool}" "${path}"
   else
-    echo "  [MISSING] ${cmd}"
-    MISSING=$((MISSING + 1))
+    printf "  [MISSING] %-20s\n" "${tool}"
+    MISSING=1
   fi
 done
 
-for f in "${REQUIRED_FILES[@]}"; do
-  if [[ -f "${f}" ]]; then
-    echo "  [OK]      ${f}"
+# Check ISOLINUX / SYSLINUX BIOS boot assets
+ISOLINUX_BIN=""
+for p in /usr/lib/ISOLINUX/isolinux.bin /usr/share/syslinux/isolinux.bin; do
+  if [[ -f "${p}" ]]; then ISOLINUX_BIN="${p}"; break; fi
+done
+if [[ -n "${ISOLINUX_BIN}" ]]; then
+  printf "  [OK]      %-20s -> %s\n" "isolinux.bin" "${ISOLINUX_BIN}"
+else
+  printf "  [MISSING] %-20s\n" "isolinux.bin (install package: isolinux)"
+  MISSING=1
+fi
+
+ISOHDPFX=""
+for p in /usr/lib/ISOLINUX/isohdpfx.bin /usr/lib/syslinux/mbr/isohdpfx.bin /usr/share/syslinux/isohdpfx.bin; do
+  if [[ -f "${p}" ]]; then ISOHDPFX="${p}"; break; fi
+done
+if [[ -n "${ISOHDPFX}" ]]; then
+  printf "  [OK]      %-20s -> %s\n" "isohdpfx.bin" "${ISOHDPFX}"
+else
+  printf "  [MISSING] %-20s\n" "isohdpfx.bin (install package: isolinux syslinux-common)"
+  MISSING=1
+fi
+
+echo
+echo "Optional Tools:"
+for tool in "${OPTIONAL_TOOLS[@]}"; do
+  if path="$(command -v "${tool}" 2>/dev/null)"; then
+    printf "  [OK]      %-20s -> %s\n" "${tool}" "${path}"
   else
-    echo "  [MISSING] ${f} (install isolinux syslinux-common)"
-    MISSING=$((MISSING + 1))
+    printf "  [SKIP]    %-20s (optional)\n" "${tool}"
   fi
 done
 
-if [[ "${MISSING}" -gt 0 ]]; then
-  echo ""
-  echo "Install missing tools on Debian/Ubuntu with:"
-  echo "  sudo apt-get update && sudo apt-get install -y debootstrap squashfs-tools xorriso isolinux syslinux-common grub-pc-bin grub-common mtools qemu-system-x86 python3 curl imagemagick"
+if [[ "${MISSING}" -ne 0 ]]; then
+  echo
+  echo "ERROR: One or more required ISO build prerequisites are missing." >&2
   exit 1
 fi
-echo "All build dependencies are present."
+
+echo
+echo "All required DARKOS ISO build dependencies are satisfied."

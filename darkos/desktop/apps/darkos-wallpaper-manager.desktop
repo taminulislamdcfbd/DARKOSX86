@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Wallpaper Manager
+Name[bn]=ওয়ালপেপার পরিবর্তন করুন
+Comment=Switch DARKOS wallpapers or choose any PNG/JPG image
+Exec=/usr/local/bin/darkos-wallpaper-manager
+Icon=preferences-desktop-wallpaper
+Terminal=false
+Categories=Settings;DesktopSettings;

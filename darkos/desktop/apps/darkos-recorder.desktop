@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=DARKOS Screen Recorder
+Name[bn]=স্ক্রিন রেকর্ডার (DARKOS Studio)
+Comment=OBS-style lightweight screen recorder tuned for 32-bit laptops
+Exec=/usr/local/bin/darkos-recorder
+Icon=camera-video
+Terminal=false
+Categories=AudioVideo;Recorder;

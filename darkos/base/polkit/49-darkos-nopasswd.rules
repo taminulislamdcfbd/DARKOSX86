@@ -1,0 +1,67 @@
+/* DARKOS X86 Polkit Policy — Eliminate repeated password prompts for trusted DARKOS apps
+ *
+ * SECURITY NOTE:
+ * Grants passwordless Polkit elevation for members of the `sudo` group (and live user `darkos`)
+ * specifically for DARKOS system utilities, APT package updates, firewall, NetworkManager,
+ * removable USB mounting (udisks2), and power controls (reboot/shutdown/suspend).
+ * On shared/multi-user laptops, remove /etc/polkit-1/rules.d/49-darkos-nopasswd.rules
+ * if you want password confirmation before administrative changes.
+ */
+polkit.addRule(function(action, subject) {
+    var isTrustedUser = (subject.user === "darkos" || subject.isInGroup("sudo"));
+    if (!isTrustedUser) {
+        return polkit.Result.NOT_HANDLED;
+    }
+
+    // 1. Allow passwordless execution of DARKOS apps & apt-get via pkexec
+    if (action.id === "org.freedesktop.policykit.exec") {
+        var prog = action.lookup("program") || "";
+        if (
+            prog === "/usr/local/bin/darkos-installer" ||
+            prog === "/usr/local/lib/darkos-installer/darkos_installer.py" ||
+            prog === "/usr/local/bin/darkos-store" ||
+            prog === "/usr/local/bin/darkos-update-center" ||
+            prog === "/usr/local/bin/darkos-security-center" ||
+            prog === "/usr/local/sbin/darkos-recovery" ||
+            prog === "/usr/bin/apt-get" ||
+            prog === "/usr/bin/apt" ||
+            prog === "/usr/bin/dpkg" ||
+            prog === "/usr/sbin/ufw" ||
+            prog === "/usr/bin/gufw" ||
+            prog === "/usr/bin/gufw-pkexec" ||
+            prog === "/usr/bin/nmap" ||
+            prog === "/usr/bin/tcpdump" ||
+            prog === "/usr/bin/lynis" ||
+            prog === "/usr/bin/rkhunter" ||
+            prog === "/usr/bin/chkrootkit" ||
+            prog === "/usr/sbin/aideinit"
+        ) {
+            return polkit.Result.YES;
+        }
+    }
+
+    // 2. NetworkManager (Wi-Fi connect, hotspots, rfkill) without password prompts
+    if (action.id.indexOf("org.freedesktop.NetworkManager.") === 0) {
+        return polkit.Result.YES;
+    }
+
+    // 3. Removable USB drives & internal partitions via Thunar/udisks2
+    if (action.id.indexOf("org.freedesktop.udisks2.") === 0) {
+        return polkit.Result.YES;
+    }
+
+    // 4. Power management (reboot, poweroff, suspend, hibernate)
+    if (
+        action.id.indexOf("org.freedesktop.login1.") === 0 ||
+        action.id.indexOf("org.freedesktop.upower.") === 0
+    ) {
+        return polkit.Result.YES;
+    }
+
+    // 5. Timezone & locale tweaks via Settings
+    if (action.id.indexOf("org.freedesktop.timedate1.") === 0) {
+        return polkit.Result.YES;
+    }
+
+    return polkit.Result.NOT_HANDLED;
+});

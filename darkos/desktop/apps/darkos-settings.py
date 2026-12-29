@@ -11,6 +11,8 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import Gtk
 
 SECTIONS = [
+    ("Wallpaper Manager", "/usr/local/bin/darkos-wallpaper-manager"),
+    ("Screen Recorder (DARKOS Studio)", "/usr/local/bin/darkos-recorder"),
     ("Display & Resolution", "xfce4-display-settings"),
     ("Keyboard", "xfce4-keyboard-settings"),
     ("Mouse & Touchpad", "xfce4-mouse-settings"),

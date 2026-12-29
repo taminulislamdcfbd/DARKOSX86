@@ -1,0 +1,7 @@
+# Legacy polkit localauthority fallback for older polkit actions
+[DARKOS Trusted Utilities & Network]
+Identity=unix-user:darkos;unix-group:sudo
+Action=org.freedesktop.policykit.exec;org.freedesktop.NetworkManager.*;org.freedesktop.udisks2.*;org.freedesktop.login1.*;org.freedesktop.upower.*;org.freedesktop.timedate1.*
+ResultAny=yes
+ResultInactive=yes
+ResultActive=yes
