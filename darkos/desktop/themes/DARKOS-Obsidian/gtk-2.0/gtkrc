@@ -1,0 +1,23 @@
+# DARKOS Obsidian GTK2 Theme (keeps nm-applet and legacy popups dark)
+gtk-color-scheme = "bg_color:#0a0a0d\nfg_color:#f2f0eb\nbase_color:#131318\ntext_color:#f2f0eb\nselected_bg_color:#c43030\nselected_fg_color:#ffffff\ntooltip_bg_color:#131318\ntooltip_fg_color:#d4a43a"
+
+style "darkos-default" {
+    bg[NORMAL]      = @bg_color
+    bg[PRELIGHT]    = "#1d1d26"
+    bg[ACTIVE]      = "#241918"
+    bg[SELECTED]    = @selected_bg_color
+    bg[INSENSITIVE] = "#101014"
+
+    fg[NORMAL]      = @fg_color
+    fg[PRELIGHT]    = "#d4a43a"
+    fg[ACTIVE]      = "#d4a43a"
+    fg[SELECTED]    = @selected_fg_color
+    fg[INSENSITIVE] = "#6e6a63"
+
+    base[NORMAL]    = @base_color
+    base[SELECTED]  = @selected_bg_color
+    text[NORMAL]    = @text_color
+    text[SELECTED]  = @selected_fg_color
+}
+
+class "GtkWidget" style "darkos-default"

@@ -47,9 +47,9 @@ cp -a "${ROOT_DIR}/boot/grub/themes/darkos/"* "${ISO_ROOT}/boot/grub/themes/dark
 cp "${ROOT_DIR}/boot/isolinux/isolinux.cfg" "${ISO_ROOT}/isolinux/isolinux.cfg"
 
 # Copy wallpaper as boot splash backdrop if ImageMagick is available
-if command -v convert >/dev/null 2>&1 && [[ -f "${ROOT_DIR}/branding/assets/darkos-wallpaper.jpg" ]]; then
-  convert "${ROOT_DIR}/branding/assets/darkos-wallpaper.jpg" -resize 1024x768\! "${ISO_ROOT}/boot/grub/themes/darkos/background.png" || true
-  convert "${ROOT_DIR}/branding/assets/darkos-wallpaper.jpg" -resize 640x480\! "${ISO_ROOT}/isolinux/splash.png" || true
+if command -v convert >/dev/null 2>&1 && [[ -f "${ROOT_DIR}/branding/assets/darkos-wallpaper.png" ]]; then
+  convert "${ROOT_DIR}/branding/assets/darkos-wallpaper.png" -resize 1024x768^ -gravity center -extent 1024x768 -modulate 65,100,100 "${ISO_ROOT}/boot/grub/themes/darkos/background.png" || true
+  convert "${ROOT_DIR}/branding/assets/darkos-wallpaper.png" -resize 640x480^ -gravity center -extent 640x480 -modulate 65,100,100 "${ISO_ROOT}/isolinux/splash.png" || true
 fi
 
 echo "[DARKOS Live] Live filesystem.squashfs ready."

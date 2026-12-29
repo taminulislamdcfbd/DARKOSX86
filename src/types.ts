@@ -1,6 +1,6 @@
 export type Lang = 'bn' | 'en';
 
-export type NavTab = 'overview' | 'source' | 'manifest' | 'hardware' | 'build';
+export type NavTab = 'overview' | 'preview' | 'source' | 'manifest' | 'hardware' | 'build';
 
 export interface TreeNode {
   name: string;

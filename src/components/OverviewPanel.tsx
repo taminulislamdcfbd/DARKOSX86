@@ -60,10 +60,10 @@ export function OverviewPanel({
           <div>
             <div className="flex items-center gap-3 mb-5">
               <img
-                src="/src/assets/images/darkos_logo_emblem_1798463826843.jpg"
+                src="/assets/aistudio/file_00000000005c91f487eaebb291c00c10_7ca4b59e.png"
                 alt="DARKOS emblem"
                 referrerPolicy="no-referrer"
-                className="w-12 h-12 rounded-md object-cover border border-[#2A2A34] bg-[#0A0A0C]"
+                className="w-12 h-12 rounded-full object-cover bg-[#0A0A0C]"
               />
               <div className="text-xs text-[#A6A29A] flex items-center gap-2 flex-wrap">
                 <span>DarkNet Cyber Force BD</span>
@@ -81,8 +81,8 @@ export function OverviewPanel({
             </h1>
             <p className="mt-4 text-sm leading-relaxed text-[#B6B2AA] max-w-2xl">
               {lang === 'bn'
-                ? 'এটি কোনো ওয়েব সিমুলেটর বা ডেমো নয়। HP Compaq nx7300 এবং ৩ GB RAM-এর জন্য নির্মিত বাস্তব Linux Kernel কনফিগ, GRUB2 Legacy BIOS বুটলোডার, দ্বিভাষিক GTK3 ইনস্টলার, XFCE4 ডেস্কটপ, নিরাপত্তা ওয়ার্কস্পেস এবং হাইব্রিড ISO বিল্ড পাইপলাইনের সম্পূর্ণ সোর্স কোড এই রিপোজিটরিতে সংরক্ষিত আছে।'
-                : 'This is not a web simulator or desktop demo. It distributes the actual Linux kernel configuration, Legacy BIOS GRUB2/ISOLINUX bootloader, bilingual GTK3 installer, XFCE4 desktop, authorized security workspace, drivers, and ISO build pipeline targeting HP Compaq nx7300 and 3 GB RAM.'}
+                ? 'এটি কোনো ওয়েব সিমুলেটর বা ডেমো নয়। HP Compaq nx7300 এবং ৩ GB RAM-এর জন্য নির্মিত বাস্তব Linux Kernel কনফিগ, GRUB2 Legacy BIOS বুটলোডার, দ্বিভাষিক GTK3 ইনস্টলার, XFCE4 ডেস্কটপ, Chromium ব্রাউজার, Broadcom b43 বিল্ট-ইন Wi-Fi ফার্মওয়্যার এবং অ্যানিমেটেড বুট স্ক্রিনসহ সম্পূর্ণ সোর্স কোড এই রিপোজিটরিতে সংরক্ষিত আছে।'
+                : 'This is not a web simulator or desktop demo. It distributes the actual Linux kernel configuration, Legacy BIOS GRUB2/ISOLINUX bootloader, bilingual GTK3 installer, XFCE4 desktop, native 32-bit Chromium browser, pre-baked Broadcom b43 Wi-Fi firmware, and animated Plymouth boot splash for HP Compaq nx7300 and 3 GB RAM.'}
             </p>
           </div>
 
@@ -106,8 +106,8 @@ export function OverviewPanel({
 
         <div className="lg:col-span-5 relative rounded-lg overflow-hidden border border-[#24242C] bg-[#0B0B0E] min-h-[240px]">
           <img
-            src="/src/assets/images/darkos_desktop_wallpaper_1798463828940.jpg"
-            alt="DARKOS Obsidian desktop wallpaper asset"
+            src="/assets/aistudio/file_00000000ef089210860dd08c7c3ca42f_caac3f99.png"
+            alt="DARKOS Captain X DarkRoot desktop wallpaper"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover"
           />
@@ -116,7 +116,7 @@ export function OverviewPanel({
               {lang === 'bn' ? 'অফিসিয়াল ব্র্যান্ডিং ওয়ালপেপার' : 'Included Branding Asset'}
             </p>
             <p className="text-xs text-[#D8D5CF] font-mono mt-0.5">
-              darkos/branding/assets/darkos-wallpaper.jpg
+              darkos/branding/assets/darkos-wallpaper.png
             </p>
           </div>
         </div>

@@ -186,17 +186,17 @@ export function SourceExplorer({ lang, treeData, selectedPath, onSelectPath }: S
                   ? `বাইনারি ইমেজ অ্যাসেট (${formatSize(file.size)})`
                   : `Binary image asset (${formatSize(file.size)})`}
               </p>
-              {selectedPath.includes('darkos-logo') && (
+              {selectedPath.includes('darkos-start-logo') && (
                 <img
-                  src="/src/assets/images/darkos_logo_emblem_1798463826843.jpg"
-                  alt="DARKOS logo"
+                  src="/assets/aistudio/file_00000000005c91f487eaebb291c00c10_7ca4b59e.png"
+                  alt="DARKOS Start Menu logo"
                   referrerPolicy="no-referrer"
-                  className="mx-auto w-48 h-48 rounded-lg object-cover border border-[#24242C]"
+                  className="mx-auto w-48 h-48 rounded-full object-cover"
                 />
               )}
               {selectedPath.includes('darkos-wallpaper') && (
                 <img
-                  src="/src/assets/images/darkos_desktop_wallpaper_1798463828940.jpg"
+                  src="/assets/aistudio/file_00000000ef089210860dd08c7c3ca42f_caac3f99.png"
                   alt="DARKOS wallpaper"
                   referrerPolicy="no-referrer"
                   className="mx-auto max-w-xl w-full rounded-lg object-cover border border-[#24242C]"

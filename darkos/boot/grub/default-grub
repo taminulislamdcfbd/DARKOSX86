@@ -1,0 +1,10 @@
+# DARKOS X86 GRUB2 Defaults (/etc/default/grub)
+# Boots permanently straight into DARKOS after 2 seconds with Plymouth splash animation
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=2
+GRUB_DISTRIBUTOR="DARKOS X86"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+GRUB_GFXMODE=1024x768,800x600,auto
+GRUB_GFXPAYLOAD_LINUX=keep
+GRUB_THEME="/boot/grub/themes/darkos/theme.txt"

@@ -34,6 +34,20 @@ fi
 
 apt-get install -y --no-install-recommends "${VERIFIED[@]}"
 
+# Pre-install Broadcom BCM4311 / BCM43xx firmware into /lib/firmware/b43 during ISO build
+# so HP Compaq nx7300 built-in Wi-Fi works immediately on first boot without USB adapters.
+echo "[DARKOS Hook] Fetching Broadcom b43 firmware for built-in Wi-Fi..."
+if ! apt-get install -y --no-install-recommends firmware-b43-installer; then
+  echo "[DARKOS Hook] WARN: firmware-b43-installer download failed; retrying once..." >&2
+  sleep 3
+  apt-get install -y --no-install-recommends firmware-b43-installer || echo "[DARKOS Hook] WARN: Broadcom b43 firmware skipped (install online later)." >&2
+fi
+apt-get install -y --no-install-recommends firmware-b43legacy-installer || true
+if [[ -d /lib/firmware/b43 ]]; then
+  echo "[DARKOS Hook] Broadcom b43 firmware files baked into ISO:"
+  ls /lib/firmware/b43 | head -n 12
+fi
+
 # Generate bilingual locales (English + Bengali) now that locales package is installed
 touch /etc/locale.gen
 sed -i 's/^# *en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
@@ -75,11 +89,14 @@ systemctl enable lightdm.service || true
 systemctl enable ufw.service || true
 systemctl enable earlyoom.service || true
 
-# Apply desktop, drivers, installer, apps, recovery & optimization
+# Apply desktop, drivers, installer, apps, recovery, Plymouth & optimization
 bash /tmp/darkos-build/desktop/configure-desktop.sh
 bash /tmp/darkos-build/optimization/tune-3gb-ram.sh
 
-# Ensure initramfs exists for every installed kernel (needed by live-boot)
+# Register and rebuild initramfs with DARKOS Plymouth boot/shutdown logo animation
+if command -v plymouth-set-default-theme >/dev/null 2>&1 && [[ -f /usr/share/plymouth/themes/darkos/darkos.plymouth ]]; then
+  plymouth-set-default-theme darkos || true
+fi
 if command -v update-initramfs >/dev/null 2>&1; then
   if ls /boot/initrd.img-* >/dev/null 2>&1; then
     update-initramfs -u -k all || true

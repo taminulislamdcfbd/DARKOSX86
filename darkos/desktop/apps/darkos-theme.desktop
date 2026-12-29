@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DARKOS Visual & Wi-Fi Setup
+Comment=Applies DARKOS wallpaper, dark Obsidian theme, round Start logo, and unblocks Wi-Fi
+Exec=/usr/local/bin/darkos-apply-theme
+Terminal=false
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true

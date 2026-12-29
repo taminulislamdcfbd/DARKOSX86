@@ -5,6 +5,7 @@ import {
   FolderGit2,
   Hammer,
   LayoutGrid,
+  Monitor,
   Package,
 } from 'lucide-react';
 import { BuildVerifyPanel } from './components/BuildVerifyPanel';
@@ -12,6 +13,7 @@ import { HardwarePanel } from './components/HardwarePanel';
 import { ManifestPanel } from './components/ManifestPanel';
 import { OverviewPanel } from './components/OverviewPanel';
 import { SourceExplorer } from './components/SourceExplorer';
+import { UiPreviewPanel } from './components/UiPreviewPanel';
 import type {
   ChecksumResponse,
   EnvCheckResponse,
@@ -45,6 +47,7 @@ export default function App() {
 
   const navItems: { id: NavTab; bn: string; en: string; Icon: typeof LayoutGrid }[] = [
     { id: 'overview', bn: 'সারসংক্ষেপ', en: 'Overview', Icon: LayoutGrid },
+    { id: 'preview', bn: 'UI ডিজাইন প্রিভিউ', en: 'UI Preview', Icon: Monitor },
     { id: 'source', bn: 'সোর্স কোড', en: 'Source Code', Icon: FolderGit2 },
     { id: 'manifest', bn: 'প্যাকেজ ম্যানিফেস্ট', en: 'Packages', Icon: Package },
     { id: 'hardware', bn: 'হার্ডওয়্যার ও ড্রাইভার', en: 'Hardware', Icon: Cpu },
@@ -59,10 +62,10 @@ export default function App() {
       <aside className="lg:w-64 bg-[#0D0D11] border-b lg:border-b-0 lg:border-r border-[#24242C] flex flex-col shrink-0">
         <div className="px-5 py-5 border-b border-[#24242C] flex items-center gap-3">
           <img
-            src="/src/assets/images/darkos_logo_emblem_1798463826843.jpg"
+            src="/assets/aistudio/file_00000000005c91f487eaebb291c00c10_7ca4b59e.png"
             alt="DARKOS Logo"
             referrerPolicy="no-referrer"
-            className="w-8 h-8 rounded object-cover border border-[#2C2C36]"
+            className="w-8 h-8 rounded-full object-cover"
           />
           <span className="font-display text-lg font-semibold tracking-tight text-[#D4A43A] whitespace-nowrap shrink-0">
             DARKOS X86
@@ -150,6 +153,7 @@ export default function App() {
               onOpenFile={openFile}
             />
           )}
+          {activeTab === 'preview' && <UiPreviewPanel lang={lang} />}
           {activeTab === 'source' && (
             <SourceExplorer
               lang={lang}

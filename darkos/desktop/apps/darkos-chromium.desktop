@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Chromium Web Browser
+Comment=Fast 32-bit Chrome-compatible browser (supports Gmail, YouTube & web apps)
+Exec=/usr/local/bin/darkos-chromium %U
+Icon=chromium
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;

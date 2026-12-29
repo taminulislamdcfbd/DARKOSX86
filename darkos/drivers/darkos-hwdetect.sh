@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# DARKOS X86 Boot-Time Hardware Detection & Firmware Advisory Script
+# DARKOS X86 Boot-Time Hardware Detection & Automatic Built-In Wi-Fi Activation
 set -euo pipefail
 
 LOG_FILE="/var/log/darkos-hwdetect.log"
@@ -10,26 +10,45 @@ LOG_FILE="/var/log/darkos-hwdetect.log"
   echo "Architecture  : $(uname -m)"
   echo "Kernel        : $(uname -r)"
 
+  # Always unblock software Wi-Fi kill switches so built-in Wi-Fi starts active like Windows
+  if command -v rfkill >/dev/null 2>&1; then
+    rfkill unblock wifi 2>/dev/null || true
+    rfkill unblock all 2>/dev/null || true
+  fi
+
   if command -v lspci >/dev/null 2>&1; then
     echo "--- Detected PCI Devices ---"
     lspci -nn | grep -E 'VGA|Audio|Ethernet|Network|SATA|IDE|USB' || true
 
-    # Broadcom BCM4311 advisory (requires external b43 firmware download on first net connection)
-    if lspci -nn | grep -qi '14e4:4311'; then
-      echo "INFO: Broadcom BCM4311 Wi-Fi detected (module: b43)."
-      echo "      If wireless firmware is absent, connect Ethernet and run:"
-      echo "      sudo apt-get update && sudo apt-get install -y firmware-b43-installer"
+    # Broadcom BCM43xx Wi-Fi (BCM4311 14e4:4311, BCM4312, BCM4318, etc.)
+    if lspci -nn | grep -qi '14e4:43'; then
+      echo "INFO: Broadcom wireless card detected — loading b43/ssb modules."
+      modprobe ssb 2>/dev/null || true
+      modprobe b43 2>/dev/null || true
+      if [[ ! -d /lib/firmware/b43 ]]; then
+        echo "WARN: /lib/firmware/b43 not present; run: sudo apt-get install -y firmware-b43-installer"
+      fi
     fi
 
-    # Intel PRO/Wireless 3945ABG check
-    if lspci -nn | grep -qi '8086:4222\|8086:4227'; then
-      echo "INFO: Intel PRO/Wireless 3945ABG detected (module: iwl3945)."
+    # Intel PRO/Wireless 3945ABG / 4965 / Wi-Fi Link
+    if lspci -nn | grep -qi '8086:4222\|8086:4227\|8086:4229\|8086:4230'; then
+      echo "INFO: Intel PRO/Wireless detected — loading iwl3945/iwlwifi."
       modprobe iwl3945 2>/dev/null || true
+      modprobe iwlwifi 2>/dev/null || true
     fi
   fi
 
   # Ensure core nx7300 laptop modules are loaded when supported
-  for mod in hp_wmi coretemp battery ac thermal snd_hda_intel psmouse; do
+  for mod in hp_wmi coretemp battery ac thermal snd_hda_intel psmouse tg3; do
     modprobe "${mod}" 2>/dev/null || true
   done
+
+  # Re-apply rfkill unblock and trigger NetworkManager wifi rescan if available
+  if command -v rfkill >/dev/null 2>&1; then
+    rfkill unblock wifi 2>/dev/null || true
+  fi
+  if command -v nmcli >/dev/null 2>&1; then
+    nmcli radio wifi on 2>/dev/null || true
+    nmcli device wifi rescan 2>/dev/null || true
+  fi
 } >>"${LOG_FILE}" 2>&1

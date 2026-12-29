@@ -55,7 +55,7 @@ cp -L /etc/resolv.conf "${CHROOT_DIR}/etc/resolv.conf" || true
 
 # Copy repository files needed inside chroot
 mkdir -p "${CHROOT_DIR}/tmp/darkos-build"
-cp -a "${ROOT_DIR}/config" "${ROOT_DIR}/desktop" "${ROOT_DIR}/drivers" \
+cp -a "${ROOT_DIR}/config" "${ROOT_DIR}/boot" "${ROOT_DIR}/desktop" "${ROOT_DIR}/drivers" \
       "${ROOT_DIR}/installer" "${ROOT_DIR}/optimization" "${ROOT_DIR}/recovery" \
       "${ROOT_DIR}/branding" "${ROOT_DIR}/kernel" "${ROOT_DIR}/base" \
       "${CHROOT_DIR}/tmp/darkos-build/"

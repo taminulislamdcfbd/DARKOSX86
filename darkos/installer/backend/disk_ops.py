@@ -216,9 +216,21 @@ def install_darkos(
                 check=True,
             )
 
-            # Step 7: Install GRUB2 Legacy BIOS bootloader to MBR
+            # Step 7: Install GRUB2 Legacy BIOS bootloader to MBR for permanent auto-boot
             progress_cb(0.92, f"Installing GRUB2 Legacy BIOS bootloader to {target_disk}...")
-            _run(["chroot", mount_root, "grub-install", "--target=i386-pc", "--recheck", target_disk])
+            with open(os.path.join(mount_root, "etc/default/grub"), "w", encoding="utf-8") as f:
+                f.write(
+                    'GRUB_DEFAULT=0\n'
+                    'GRUB_TIMEOUT=2\n'
+                    'GRUB_DISTRIBUTOR="DARKOS X86"\n'
+                    'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"\n'
+                    'GRUB_CMDLINE_LINUX=""\n'
+                    'GRUB_GFXMODE=1024x768,800x600,auto\n'
+                    'GRUB_GFXPAYLOAD_LINUX=keep\n'
+                    'GRUB_THEME="/boot/grub/themes/darkos/theme.txt"\n'
+                )
+            _run(["chroot", mount_root, "grub-install", "--target=i386-pc", "--recheck", "--force", target_disk])
+            _run(["chroot", mount_root, "plymouth-set-default-theme", "darkos"], check=False)
             _run(["chroot", mount_root, "update-grub"])
             _run(["chroot", mount_root, "update-initramfs", "-u", "-k", "all"])
             progress_cb(1.0, "DARKOS X86 installation completed cleanly.")
