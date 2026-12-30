@@ -89,6 +89,17 @@ systemctl enable lightdm.service || true
 systemctl enable ufw.service || true
 systemctl enable earlyoom.service || true
 
+# Ensure HTTPS/TLS certificates, MIME database & GSettings schemas are compiled for all browsers
+if command -v update-ca-certificates >/dev/null 2>&1; then
+  update-ca-certificates || true
+fi
+if command -v update-mime-database >/dev/null 2>&1; then
+  update-mime-database /usr/share/mime || true
+fi
+if command -v glib-compile-schemas >/dev/null 2>&1; then
+  glib-compile-schemas /usr/share/glib-2.0/schemas || true
+fi
+
 # Apply desktop, drivers, installer, apps, recovery, Plymouth & optimization
 bash /tmp/darkos-build/desktop/configure-desktop.sh
 bash /tmp/darkos-build/optimization/tune-3gb-ram.sh

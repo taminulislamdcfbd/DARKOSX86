@@ -144,6 +144,14 @@ libegl-mesa0
 libgbm1
 libgles2
 libnss3
+libasound2
+libcups2
+bubblewrap
+xdg-dbus-proxy
+shared-mime-info
+dconf-gsettings-backend
+gsettings-desktop-schemas
+dbus-user-session
 fonts-noto-color-emoji
 gir1.2-webkit2-4.1
 gir1.2-webkit2-4.0
@@ -154,6 +162,7 @@ gir1.2-soup-3.0
 gir1.2-soup-2.4
 gstreamer1.0-plugins-base
 gstreamer1.0-plugins-good
+gstreamer1.0-plugins-bad
 gstreamer1.0-libav
 gir1.2-gtksource-4
 gir1.2-gtksource-3.0

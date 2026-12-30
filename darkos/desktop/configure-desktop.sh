@@ -264,6 +264,7 @@ pin_launcher 16 /usr/share/applications/darkos-recorder.desktop
 for df in \
   /usr/share/applications/darkos-installer.desktop \
   /usr/share/applications/darkos-browser.desktop \
+  /usr/share/applications/firefox-esr.desktop \
   /usr/share/applications/darkos-telegram.desktop \
   /usr/share/applications/darkos-terminal.desktop \
   /usr/share/applications/darkos-notepad.desktop \

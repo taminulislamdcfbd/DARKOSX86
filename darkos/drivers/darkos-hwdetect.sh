@@ -53,7 +53,8 @@ LOG_FILE="/var/log/darkos-hwdetect.log"
   fi
 
   # Prevent large TLS/JS bundles (e.g. YouTube) and fe80:: IPv6 DNS from stalling browsers
-  sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1 || true
+  # Keep loopback (lo) IPv6 enabled so browser IPC/D-Bus never hang.
+  sysctl -w net.ipv6.conf.lo.disable_ipv6=0 >/dev/null 2>&1 || true
   sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1 || true
   sysctl -w net.ipv4.tcp_mtu_probing=1 >/dev/null 2>&1 || true
   if command -v ip >/dev/null 2>&1; then

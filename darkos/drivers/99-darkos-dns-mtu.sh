@@ -18,7 +18,7 @@ if [[ -x /usr/local/sbin/darkos-net-autoheal ]]; then
 fi
 
 # Fallback inline tuning if autoheal helper is unavailable
-sysctl -w net.ipv6.conf.all.disable_ipv6=1 >/dev/null 2>&1 || true
+sysctl -w net.ipv6.conf.lo.disable_ipv6=0 >/dev/null 2>&1 || true
 sysctl -w net.ipv6.conf.default.disable_ipv6=1 >/dev/null 2>&1 || true
 sysctl -w net.ipv4.tcp_mtu_probing=1 >/dev/null 2>&1 || true
 if [[ "${IFACE}" == wl* ]]; then

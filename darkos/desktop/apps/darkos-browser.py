@@ -19,11 +19,16 @@ import subprocess
 import sys
 import urllib.parse
 
+import time
+
 # MUST be set before WebKit2 is imported to prevent blank/black screens on Intel GMA 950
 os.environ["WEBKIT_DISABLE_COMPOSITING_MODE"] = "1"
 os.environ["WEBKIT_DISABLE_DMABUF_RENDERER"] = "1"
-os.environ.setdefault("WEBKIT_FORCE_SANDBOX", "0")
 os.environ.pop("LIBGL_ALWAYS_SOFTWARE", None)
+# On Debian 12 Bookworm (WebKitGTK 2.40+), only disable sandbox if bubblewrap/xdg-dbus-proxy are missing
+if not (shutil.which("bwrap") and shutil.which("xdg-dbus-proxy")):
+    os.environ.setdefault("WEBKIT_FORCE_SANDBOX", "0")
+    os.environ.setdefault("WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS", "1")
 
 import gi
 gi.require_version("Gtk", "3.0")
@@ -46,8 +51,10 @@ else:
 DATA_DIR = os.path.expanduser("~/.local/share/darkos-browser")
 CONF_DIR = os.path.expanduser("~/.config/darkos-browser")
 BOOKMARKS_FILE = os.path.join(CONF_DIR, "bookmarks.json")
+START_PAGE_FILE = os.path.join(DATA_DIR, "start.html")
+LOG_FILE = "/tmp/darkos-browser.log"
 DOWNLOADS_DIR = os.path.expanduser("~/Downloads")
-START_URI = "darkos://home"
+START_URI = "file://" + START_PAGE_FILE
 DEFAULT_LITE_HOME = "https://lite.duckduckgo.com/lite/"
 DDG_HTML_SEARCH = "https://html.duckduckgo.com/html/?q={}"
 GOOGLE_SEARCH = "https://www.google.com/search?q={}"
@@ -233,6 +240,27 @@ progressbar progress {
 """
 
 
+def log_event(msg: str) -> None:
+    try:
+        ts = time.strftime("%Y-%m-%d %H:%M:%S")
+        with open(LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(f"[{ts}] {msg}\n")
+    except Exception:
+        pass
+
+
+def ensure_start_page() -> str:
+    """Write local offline Start Page so form actions & https:// links work in all WebKit2 versions."""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    with open(START_PAGE_FILE, "w", encoding="utf-8") as f:
+        f.write(START_PAGE_HTML)
+    return START_URI
+
+
+def is_start_uri(uri: str) -> bool:
+    return not uri or uri == START_URI or uri.startswith("file://" + START_PAGE_FILE)
+
+
 def trigger_silent_net_autoheal() -> None:
     """Silently fix broken fe80:: IPv6 DNS, IPv6 stalls, and MTU=1400 in background."""
     helper = "/usr/local/sbin/darkos-net-autoheal"
@@ -243,13 +271,13 @@ def trigger_silent_net_autoheal() -> None:
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
-        except Exception:
-            pass
+        except Exception as e:
+            log_event(f"autoheal launch failed: {e}")
 
 
 def normalize_url(raw: str, engine: str = "ddg") -> str:
     text = raw.strip()
-    if not text or text == START_URI:
+    if not text or is_start_uri(text) or text == "darkos://home":
         return START_URI
     if text.startswith(("http://", "https://", "file://", "about:")):
         return text
@@ -264,7 +292,7 @@ def normalize_url(raw: str, engine: str = "ddg") -> str:
 def format_for_netsurf(url: str) -> str:
     """Strip scheme to prevent NetSurf GTK 3.x from doubling 'https://://' on CLI."""
     u = url.strip()
-    if not u or u == START_URI:
+    if not u or is_start_uri(u):
         return "lite.duckduckgo.com/lite/"
     for prefix in ("https://", "http://"):
         if u.lower().startswith(prefix):
@@ -302,10 +330,12 @@ class DarkosBrowser(Gtk.Window):
         self.lite_mode = False
         self.bookmarks = load_bookmarks()
         self.search_engine = "ddg"
+        self._crash_times: list[float] = []
 
         os.makedirs(DATA_DIR, exist_ok=True)
         os.makedirs(CONF_DIR, exist_ok=True)
         os.makedirs(DOWNLOADS_DIR, exist_ok=True)
+        ensure_start_page()
 
         # Heal Wi-Fi DNS/IPv6/MTU silently before first request
         trigger_silent_net_autoheal()
@@ -455,6 +485,10 @@ class DarkosBrowser(Gtk.Window):
         ddg_btn.connect("clicked", lambda _b: self.load_url(DEFAULT_LITE_HOME))
         self.warn_bar.pack_start(ddg_btn, False, False, 0)
 
+        ff_btn = Gtk.Button(label="Open in Firefox")
+        ff_btn.connect("clicked", self._open_in_firefox)
+        self.warn_bar.pack_start(ff_btn, False, False, 0)
+
         ns_btn = Gtk.Button(label="Open in NetSurf")
         ns_btn.connect("clicked", self._open_in_netsurf)
         self.warn_bar.pack_start(ns_btn, False, False, 0)
@@ -511,12 +545,11 @@ class DarkosBrowser(Gtk.Window):
             ("enable_javascript", not self.lite_mode),
             ("auto_load_images", True),
             ("enable_media_stream", False),
-            ("enable_mediasource", True),
+            ("enable_mediasource", False),
             ("enable_webaudio", True),
             ("media_playback_requires_user_gesture", True),
             ("enable_dns_prefetching", False),
             ("enable_hyperlink_auditing", False),
-            ("user_agent", "Mozilla/5.0 (X11; Linux i686) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"),
         ):
             try:
                 setattr(st.props, attr, val)
@@ -529,11 +562,12 @@ class DarkosBrowser(Gtk.Window):
         return st
 
     def _load_into_view(self, view, uri: str) -> None:
-        if uri == START_URI:
+        if is_start_uri(uri):
             self._cancel_timeout(view)
             self.progress.hide()
             self.warn_bar.hide()
-            view.load_html(START_PAGE_HTML, "darkos://home")
+            ensure_start_page()
+            view.load_uri(START_URI)
             if self.url_entry is not None and view == self._current_view():
                 self.url_entry.set_text("")
             self.status_lbl.set_text("Ready")
@@ -608,7 +642,7 @@ class DarkosBrowser(Gtk.Window):
             v.stop_loading()
         else:
             self.warn_bar.hide()
-            if (v.get_uri() or "").startswith("darkos://"):
+            if is_start_uri(v.get_uri() or ""):
                 self._load_into_view(v, START_URI)
             else:
                 v.reload()
@@ -624,7 +658,7 @@ class DarkosBrowser(Gtk.Window):
             else "Normal Mode ON"
         )
         v = self._current_view()
-        if v is not None and not (v.get_uri() or "").startswith("darkos://"):
+        if v is not None and not is_start_uri(v.get_uri() or ""):
             v.reload()
 
     def _add_bookmark(self, _btn: Gtk.Button) -> None:
@@ -632,7 +666,7 @@ class DarkosBrowser(Gtk.Window):
         if v is None:
             return
         uri = v.get_uri() or ""
-        if not uri or uri.startswith("darkos://"):
+        if not uri or is_start_uri(uri):
             return
         title = (v.get_title() or uri)[:18]
         if all(u != uri for _, u in self.bookmarks):
@@ -660,7 +694,7 @@ class DarkosBrowser(Gtk.Window):
     def _on_load_changed(self, view, event, tab_lbl: Gtk.Label) -> None:
         uri = view.get_uri() or ""
         if event == WebKit2.LoadEvent.STARTED:
-            if uri.startswith("darkos://"):
+            if is_start_uri(uri):
                 return
             self.warn_bar.hide()
             self.progress.show()
@@ -670,7 +704,7 @@ class DarkosBrowser(Gtk.Window):
             self._cancel_timeout(view)
             view._timeout_id = GLib.timeout_add_seconds(12, self._on_load_timeout, view)  # type: ignore[attr-defined]
         elif event == WebKit2.LoadEvent.COMMITTED:
-            if not uri.startswith("darkos://"):
+            if not is_start_uri(uri):
                 self.status_lbl.set_text(f"Connected: {uri}")
         elif event == WebKit2.LoadEvent.FINISHED:
             self._cancel_timeout(view)
@@ -685,6 +719,7 @@ class DarkosBrowser(Gtk.Window):
     def _on_load_timeout(self, view) -> bool:
         view._timeout_id = None  # type: ignore[attr-defined]
         if view == self._current_view() and view.is_loading():
+            log_event(f"load timeout: {view.get_uri() or ''}")
             trigger_silent_net_autoheal()
             self.warn_bar.show_all()
         return False
@@ -693,7 +728,9 @@ class DarkosBrowser(Gtk.Window):
         self._cancel_timeout(view)
         self.progress.hide()
         trigger_silent_net_autoheal()
-        msg = GLib.markup_escape_text(str(error.message if hasattr(error, "message") else error))
+        raw_err = str(error.message if hasattr(error, "message") else error)
+        log_event(f"load failed ({uri}): {raw_err}")
+        msg = GLib.markup_escape_text(raw_err)
         safe_uri = GLib.markup_escape_text(uri)
         html = f"""
         <html><body style='background:#11151f;color:#f3f6fb;font-family:sans-serif;padding:42px;'>
@@ -708,9 +745,20 @@ class DarkosBrowser(Gtk.Window):
         view.load_alternate_html(html, uri, None)
         return True
 
-    def _on_process_crashed(self, view, _reason) -> None:
+    def _on_process_crashed(self, view, reason) -> None:
         self._cancel_timeout(view)
+        now = time.monotonic()
+        self._crash_times = [t for t in self._crash_times if now - t < 15.0]
+        self._crash_times.append(now)
         uri = view.get_uri() or DEFAULT_LITE_HOME
+        log_event(f"WebProcess crashed (reason={reason}, count={len(self._crash_times)}, uri={uri})")
+
+        # Prevent infinite WebProcess crash loops on legacy 32-bit CPUs / missing libs
+        if len(self._crash_times) >= 2:
+            self.status_lbl.set_text("WebKit2GTK stopped crashing — switched to safe launcher")
+            self._switch_to_native_fallback(uri)
+            return
+
         self.status_lbl.set_text("Tab recovered safely")
         html = f"""
         <html><body style='background:#11151f;color:#f3f6fb;font-family:sans-serif;padding:42px;'>
@@ -721,6 +769,32 @@ class DarkosBrowser(Gtk.Window):
         </body></html>
         """
         GLib.idle_add(view.load_alternate_html, html, uri, None)
+
+    def _switch_to_native_fallback(self, url: str) -> None:
+        child = self.get_child()
+        if child is not None:
+            self.remove(child)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        box.set_border_width(28)
+        lbl = Gtk.Label(xalign=0)
+        lbl.set_markup(
+            "<span size='large' weight='bold' foreground='#60cdff'>Safe Browser Launcher</span>\n\n"
+            "The built-in WebKit engine crashed twice on this hardware, so DARKOS paused it\n"
+            "to prevent infinite loading loops. Click a rock-solid browser below:"
+        )
+        box.pack_start(lbl, False, False, 0)
+        row = Gtk.Box(spacing=10)
+        for name, cmd in [
+            ("Open Firefox ESR (Best)", "firefox-esr"),
+            ("Open NetSurf (Ultra Light)", "netsurf-gtk"),
+            ("Open Chromium", "darkos-chromium"),
+        ]:
+            b = Gtk.Button(label=name)
+            b.connect("clicked", lambda _b, c=cmd: self._exec_external(c, url))
+            row.pack_start(b, True, True, 0)
+        box.pack_start(row, False, False, 0)
+        self.add(box)
+        self.show_all()
 
     def _on_progress(self, view, _pspec) -> None:
         if view == self._current_view():
@@ -735,12 +809,12 @@ class DarkosBrowser(Gtk.Window):
     def _on_uri_changed(self, view, _pspec) -> None:
         if view == self._current_view() and self.url_entry is not None:
             u = view.get_uri() or ""
-            self.url_entry.set_text("" if u.startswith("darkos://") else u)
+            self.url_entry.set_text("" if is_start_uri(u) else u)
 
     def _on_tab_switched(self, _nb, view, _idx: int) -> None:
         if self.url_entry is not None and view is not None:
             u = view.get_uri() or ""
-            self.url_entry.set_text("" if u.startswith("darkos://") else u)
+            self.url_entry.set_text("" if is_start_uri(u) else u)
 
     def _on_popup_request(self, _view, nav_action):
         try:
@@ -781,6 +855,13 @@ class DarkosBrowser(Gtk.Window):
             return True
         return False
 
+    def _open_in_firefox(self, _btn: Gtk.Button) -> None:
+        v = self._current_view()
+        uri = (v.get_uri() if v is not None else "") or DEFAULT_LITE_HOME
+        if is_start_uri(uri):
+            uri = DEFAULT_LITE_HOME
+        self._exec_external("firefox-esr", uri)
+
     def _open_in_netsurf(self, _btn: Gtk.Button) -> None:
         v = self._current_view()
         uri = (v.get_uri() if v is not None else "") or DEFAULT_LITE_HOME
@@ -792,8 +873,9 @@ class DarkosBrowser(Gtk.Window):
 
     def _exec_external(self, cmd: str, url: str) -> None:
         if shutil.which(cmd):
-            arg = format_for_netsurf(url) if cmd == "netsurf-gtk" else url
-            subprocess.Popen([cmd, arg])
+            target = DEFAULT_LITE_HOME if is_start_uri(url) else url
+            arg = format_for_netsurf(target) if cmd == "netsurf-gtk" else target
+            subprocess.Popen([cmd, arg], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def main() -> None:
